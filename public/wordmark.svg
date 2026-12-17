@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 306 112" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>Infralynx</title>
+  <!-- A continuous hand-lettered signature, set on a rising baseline. -->
+  <g transform="rotate(-3 151 55)" stroke="#f5f9fd" stroke-width="5.4">
+    <path d="M9 35 C8 24 43 13 65 19 M46 18 C39 31 24 69 14 73 M4 77 Q17 66 45 72"/>
+    <path d="M39 72 Q50 65 60 46 L49 73 Q66 46 76 46 C83 46 66 68 73 72 Q79 75 93 58"/>
+    <path d="M89 69 C98 45 116 6 123 12 C133 20 88 57 86 72 C68 121 111 90 92 65 L112 58 M81 51 L112 46"/>
+    <path d="M101 66 Q119 53 119 44 C117 34 109 52 122 48 L133 45 C122 59 118 76 131 70 L140 62"/>
+    <path d="M165 49 C155 37 131 62 138 71 C146 78 162 55 168 45 C150 82 169 74 181 57"/>
+    <path d="M177 62 C194 47 217 11 207 12 C194 14 166 75 182 72 Q190 70 202 52"/>
+    <path d="M205 46 C184 85 206 75 225 46 L210 85 C202 107 183 103 196 90 C203 82 221 76 239 51"/>
+    <path d="M240 46 L228 73 Q246 45 255 46 C262 48 239 81 263 69"/>
+    <path d="M267 47 C278 40 273 79 293 67 M259 74 C271 62 283 46 296 43"/>
+  </g>
+  <path d="M222 88 Q261 77 299 80" stroke="#ed395c" stroke-width="4.5"/>
+</svg>

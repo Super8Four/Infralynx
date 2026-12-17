@@ -1,0 +1,27 @@
+{"total":18,"matched":16,"failed":2,"exact":10,"cleanup":["deleted","deleted"]}
+desktop-light-login 1171479/1296000 pixels (90.3919%) target overflow 0 px
+desktop-light-home 1352244/2083680 pixels (64.8969%) target overflow 0 px
+desktop-light-device-types 470369/1296000 pixels (36.2939%) target overflow 0 px
+desktop-light-add-device-type 1787262/3356640 pixels (53.2456%) target overflow 0 px
+desktop-light-import-device-types 1881070/2600640 pixels (72.331%) target overflow 0 px
+desktop-light-sites 374449/1296000 pixels (28.8927%) target overflow 0 px
+desktop-dark-login 1167994/1296000 pixels (90.123%) target overflow 0 px
+desktop-dark-home 1367150/2083680 pixels (65.6123%) target overflow 0 px
+desktop-dark-device-types 447270/1296000 pixels (34.5116%) target overflow 0 px
+desktop-dark-add-device-type 1753236/3356640 pixels (52.2319%) target overflow 0 px
+desktop-dark-import-device-types 1942452/2600640 pixels (74.6913%) target overflow 0 px
+desktop-dark-sites 362745/1296000 pixels (27.9896%) target overflow 0 px
+mobile-light-login 245740/329160 pixels (74.6567%) target overflow 0 px
+mobile-light-home 319067/582270 pixels (54.7971%) target overflow 0 px
+mobile-light-device-types 274477/465044 pixels (59.0217%) target overflow 161 px
+mobile-light-add-device-type 795186/1267890 pixels (62.7173%) target overflow 0 px
+mobile-light-import-device-types 1287127/1469132 pixels (87.6114%) target overflow 0 px
+mobile-light-sites 196242/401744 pixels (48.8475%) target overflow 86 px
+mobile-dark-login 266842/329160 pixels (81.0676%) target overflow 0 px
+mobile-dark-home 312790/582270 pixels (53.7191%) target overflow 0 px
+mobile-dark-device-types 316439/465044 pixels (68.045%) target overflow 161 px
+mobile-dark-add-device-type 787511/1267890 pixels (62.1119%) target overflow 0 px
+mobile-dark-import-device-types 1286262/1469132 pixels (87.5525%) target overflow 0 px
+mobile-dark-sites 195391/401744 pixels (48.6357%) target overflow 86 px
+{"matches":0,"different":24,"failed":0}
+COMPARISON api=1 ui=1

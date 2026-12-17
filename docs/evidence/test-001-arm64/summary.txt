@@ -1,0 +1,33 @@
+Readiness HTTP 200 {"status":"ok"}
+ℹ tests 8
+ℹ pass 8
+ℹ fail 0
+ℹ skipped 0
+SMOKE EXIT 0
+{"total":18,"matched":14,"failed":4,"exact":10,"cleanup":["deleted","deleted"]}
+desktop-light-login 0/1296000 pixels (0%) target overflow 0 px
+desktop-light-home 971577/2083680 pixels (46.6279%) target overflow 0 px
+desktop-light-device-types 193666/1296000 pixels (14.9434%) target overflow 0 px
+desktop-light-add-device-type 1495742/3356640 pixels (44.5607%) target overflow 0 px
+desktop-light-import-device-types 1615577/2600640 pixels (62.1223%) target overflow 0 px
+desktop-light-sites 98097/1296000 pixels (7.5692%) target overflow 0 px
+desktop-dark-login 0/1296000 pixels (0%) target overflow 0 px
+desktop-dark-home 1000959/2083680 pixels (48.038%) target overflow 0 px
+desktop-dark-device-types 181380/1296000 pixels (13.9954%) target overflow 0 px
+desktop-dark-add-device-type 1485428/3356640 pixels (44.2534%) target overflow 0 px
+desktop-dark-import-device-types 1686104/2600640 pixels (64.8342%) target overflow 0 px
+desktop-dark-sites 97268/1296000 pixels (7.5052%) target overflow 0 px
+mobile-light-login 0/329160 pixels (0%) target overflow 0 px
+mobile-light-home 273375/577980 pixels (47.2983%) target overflow 0 px
+mobile-light-device-types 244530/465044 pixels (52.5821%) target overflow 161 px
+mobile-light-add-device-type 771175/1267890 pixels (60.8235%) target overflow 0 px
+mobile-light-import-device-types 1267451/1469132 pixels (86.2721%) target overflow 0 px
+mobile-light-sites 164146/401744 pixels (40.8584%) target overflow 86 px
+mobile-dark-login 0/329160 pixels (0%) target overflow 0 px
+mobile-dark-home 266497/577980 pixels (46.1083%) target overflow 0 px
+mobile-dark-device-types 287301/465044 pixels (61.7793%) target overflow 161 px
+mobile-dark-add-device-type 762541/1267890 pixels (60.1425%) target overflow 0 px
+mobile-dark-import-device-types 1266483/1469132 pixels (86.2062%) target overflow 0 px
+mobile-dark-sites 163021/401744 pixels (40.5783%) target overflow 86 px
+{"matches":4,"different":20,"failed":0}
+COMPARISON api=1 ui=1

@@ -1,0 +1,72 @@
+/* Address map and branch history share surfaces, fine dividers and focus rings.
+   Alphanumeric labels and status text supplement all color-coded states. */
+#dashboard.overview-grid {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-auto-rows:auto;gap:16px;padding:0;grid-auto-flow:row;
+}
+#dashboard.overview-grid .infra-widget {grid-row:auto}
+#address-space {grid-column:1/-1;overflow:hidden}
+#map-root,.map-core,.map-blocks,.branch-canvas,.map-head>*,.ip-segment>* {min-width:0}
+.map-head,.graph-header,.map-key,.map-stats,.ip-segment,.graph-key,.ip-segment-top {
+  display:flex;align-items:center;justify-content:space-between;gap:12px
+}
+.map-head,.graph-header {padding:18px 22px;flex-wrap:wrap;border-bottom:1px solid var(--tblr-border-color)}
+.map-head label {min-width:0;width:min(100%,340px);font-size:.82rem;font-weight:600}
+.map-head h2,.graph-header h2 {margin:0 0 4px}
+.map-title {display:flex;align-items:center;color:inherit;font-size:1.45rem;font-weight:650;overflow-wrap:anywhere;line-height:1.3}
+.ip-eyebrow {font-size:.7rem;color:var(--tblr-secondary);font-weight:650;text-transform:uppercase;letter-spacing:.13em;margin-bottom:5px}
+.ip-caption,.map-key,.map-stats,.graph-key,#ip-inspector {color:var(--tblr-secondary);font-size:.82rem;overflow-wrap:anywhere}
+.map-layout {display:grid;grid-template-columns:minmax(0,1fr) minmax(275px,34%)}
+.map-core {padding:18px 22px}
+.map-stats {flex-wrap:wrap;justify-content:start;gap:10px 24px}
+.map-stats b {color:var(--tblr-body-color);font-size:1.05rem;font-variant-numeric:tabular-nums}
+.map-key {margin:15px 0 10px;justify-content:start;flex-wrap:wrap;gap:6px 15px}
+.map-key span {display:inline-flex;align-items:center;gap:6px}
+#ip-grid {display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px}
+.ip-cell {
+  color:#d7e7f7;border:1px solid #557089;background:#223749;
+  text-decoration:none;border-radius:4px;min-width:0;display:flex;align-items:center;justify-content:center;
+  font-size:clamp(9px,.76vw,12px);font-weight:500;line-height:1;min-height:25px;
+  padding:0;font-variant-numeric:tabular-nums;overflow:hidden
+}
+.map-key i {width:11px;height:11px;border-radius:3px;min-height:11px}
+.ip-cell.assigned {background:#b82248;color:#fff;border-color:#ed5a7b}
+.ip-cell.reserved {color:#c6f9ff;background:#125465;border-color:#3aa4b8}
+.ip-cell.mixed {background:repeating-linear-gradient(135deg,#4f426b 0 5px,#775487 5px 10px);border-color:#cba1df}
+#ip-grid .ip-cell:is(:hover,:focus-visible){outline:2px solid #eee;outline-offset:1px;color:white;filter:brightness(1.15);text-decoration:none}
+#ip-inspector {margin-top:14px;min-height:36px;line-height:1.55}
+#ip-inspector a {margin-left:9px}
+.map-blocks {border-left:1px solid var(--tblr-border-color);padding:16px;max-height:600px;overflow:auto}
+.map-blocks h3 {display:flex;align-items:center;gap:8px;margin:8px 0 6px;font-size:.96rem}
+.map-blocks h3 span {font-weight:400;color:var(--tblr-secondary)}
+.ip-segment {border-bottom:1px solid var(--tblr-border-color);gap:5px}
+.ip-segment button {flex:1;color:inherit;background:transparent;border:0;padding:9px 6px;text-align:left;border-radius:5px}
+.ip-segment a {display:grid;place-items:center;min-height:36px;min-width:30px;font-size:1.2rem}
+.ip-segment button:hover,.ip-segment button[aria-pressed=true]{background:rgba(94,161,211,.16)}
+.ip-segment-top {font-size:.83rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;flex-wrap:wrap;gap:4px}
+.ip-track {display:block;background:#354d62;height:5px;border-radius:5px;margin:6px 0;overflow:hidden}
+.ip-track span {display:block;height:100%;background:#eb4d70;border-radius:5px}
+.branch-canvas {overflow:auto;max-height:475px;scrollbar-gutter:stable; color:var(--tblr-body-color);background-image:radial-gradient(#789fc029 1px,transparent 1px);background-size:18px 18px}
+.branch-canvas svg {display:block;min-width:100%;max-width:none}
+.lane-title,.lane-caption {fill:currentColor;font-size:13px;font-weight:600;paint-order:stroke;stroke-width:3px;stroke:var(--tblr-bg-surface)}
+.lane-caption {font-size:10px}
+.branch-canvas a:hover text,.branch-canvas a:focus-visible text {fill:#ef5874;text-decoration:underline}
+.graph-key {flex-wrap:wrap}
+.graph-key span {border-radius:12px;padding:4px 10px;background:rgba(97,171,207,.14)}
+#branch-list li:target {box-shadow:inset 3px 0 #ed5a7b;background-color:rgba(79,140,187,.08)}
+#branch-graph,#branch-actions,#branch-actions .row>* {min-width:0}
+#branch-actions [data-branch-row]{scroll-margin-top:72px}
+#readme {max-width:860px;line-height:1.65}
+#readme h3 {margin-top:20px}
+@media(max-width:1200px){
+  #dashboard.overview-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .map-layout{grid-template-columns:1fr}
+  .map-blocks {border-left:0;border-top:1px solid var(--tblr-border-color);max-height:375px}
+}
+@media(max-width:640px){
+  #dashboard.overview-grid {grid-template-columns:minmax(0,1fr)}
+  .map-core,.map-head,.graph-header,.map-blocks {padding:12px}
+  #ip-grid {grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;max-height:384px;overflow:auto;padding:3px}
+  #ip-grid .ip-cell{font-size:11px;min-height:30px}
+  .map-title {font-size:1.1rem}
+}

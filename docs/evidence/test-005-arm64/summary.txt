@@ -1,0 +1,26 @@
+UX mobile-dark-login {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX mobile-dark-home {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":8.15,"errors":0,"pass":true}
+UX mobile-dark-device-types {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX mobile-dark-add-device-type {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX mobile-dark-import-device-types {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX mobile-dark-library {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":8.12,"errors":0,"pass":true}
+UX mobile library preview passed
+UX mobile-dark-sites {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX mobile-dark-settings {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX mobile time zone dropdown passed
+UX mobile-dark-explorer {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX desktop-dark-login {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX desktop-dark-home {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":8.15,"errors":0,"pass":true}
+UX desktop-dark-device-types {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX desktop-dark-add-device-type {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX desktop-dark-import-device-types {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX desktop-dark-library {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":8.12,"errors":0,"pass":true}
+UX desktop library preview passed
+UX desktop-dark-sites {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX desktop-dark-settings {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX desktop time zone dropdown passed
+UX desktop-dark-branches {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX desktop saved zone, selected branch and returned to main
+UX desktop-dark-explorer {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"errors":0,"pass":true}
+UX failed 0
+{"total":18,"matched":16,"failed":2,"exact":10,"cleanup":["deleted","deleted"]}

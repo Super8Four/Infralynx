@@ -1,0 +1,76 @@
+name: Publish alpha release
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: infralynx-release
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Install from the lockfile
+        run: |
+          npm install --global --ignore-scripts --no-audit --no-fund pnpm@11.25.0
+          pnpm install --frozen-lockfile --ignore-scripts
+      - name: Check, test and compile
+        run: |
+          pnpm check
+          pnpm lint
+          pnpm test
+          pnpm build
+      - name: Package the compiled application
+        run: |
+          mkdir release
+          pnpm pack --pack-destination release
+          cd release
+          sha256sum *.tgz > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: distribution
+          path: release/
+          retention-days: 2
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: distribution
+          path: release
+      - name: Publish the verified revision once
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          tag="v$(jq -r .version package.json)"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-alpha\.[0-9]+$ ]]
+          if [[ ! -s "releases/$tag.md" ]]; then
+            echo 'No release notes for this version. Skipping publication.'
+            exit 0
+          fi
+          (cd release && sha256sum --check SHA256SUMS)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release $tag already exists. Existing assets are unchanged."
+            exit 0
+          fi
+          gh release create "$tag" release/*.tgz release/SHA256SUMS \
+            --target "$GITHUB_SHA" --prerelease --title "Infralynx $tag" \
+            --notes-file "releases/$tag.md"

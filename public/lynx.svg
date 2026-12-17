@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Infralynx side-profile wireframe lynx</title>
+  <path d="M43 40 64 17 65 5 70 19 69 34 83 44 90 61 111 73 105 83 96 87 92 95 72 96 51 113 53 94 30 106 35 85 10 94 25 67 14 70 29 44 26 24 18 5 33 22Z" fill="#1b3246" stroke="#c9deef" stroke-width="3.2"/>
+  <path d="m29 44 14-4 26-6-14 21-26-11-4 23 30-12-20 30-10-18m30-12 13 20-33 10 18 9 15-19 4 21 24-9-28-12 22-14-35-6 28-11m7 17 6 26 9-4m-33 13-19-2M65 18 55 35" stroke="#86a8c6" stroke-width="2.1"/>
+  <path d="M31 31 39 42 33 54Z" fill="#e84462"/>
+  <path d="m64 55 19 4-8 5-6-2Z" fill="#ff4066" stroke="#ff8196" stroke-width=".9"/>
+  <path d="m101 70 11 3-6 9Z" fill="#ec526c"/>
+  <path d="m91 80 12 3M30 30 17 18m48-1 6-7" stroke="#c9deef" stroke-width="2"/>
+</svg>

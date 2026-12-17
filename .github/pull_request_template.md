@@ -1,21 +1,13 @@
 ## Summary
 
-<!-- What changed and why? -->
+Describe the user-visible change and its scope.
 
-## Validation
+## Verification
 
-- [ ] Formatting check passes
-- [ ] Lint passes
-- [ ] Type checking passes
-- [ ] Unit and integration tests pass
-- [ ] Production build passes
-- [ ] Relevant documentation is updated
-- [ ] Database migration is included and reviewed, if required
+- [ ] Type check, lint, tests and build pass
+- [ ] Relevant API, browser and migration checks are documented
+- [ ] No secrets, live records or local deployment identifiers are included
 
-## Operational impact
+## Upgrade and rollback
 
-<!-- Configuration, migration, security, backup, or deployment considerations. -->
-
-## Screenshots
-
-<!-- Include screenshots for visible UI changes, or remove this section. -->
+Describe data changes, compatibility limits and recovery steps.

@@ -1,0 +1,881 @@
+{
+  "baseline": "netbox-community/netbox v4.7.7",
+  "revision": "7bc9aa6a9edf6f4f1ef0fa8fc226babfb3c5bb8e",
+  "sourceInventory": "docs/inventory/features.jsonl (setting:*)",
+  "counts": {
+    "unsupported": 78,
+    "deployment": 5,
+    "fixed": 31,
+    "live": 9
+  },
+  "settings": [
+    {
+      "name": "ADMINS",
+      "source": "netbox/netbox/settings.py:82",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Email notifications are unavailable."
+    },
+    {
+      "name": "ALLOWED_HOSTS",
+      "source": "netbox/netbox/settings.py:83",
+      "disposition": "deployment",
+      "target": "PUBLIC_URL, INTERNAL_URL",
+      "notes": "Only link origins are configured. These values do not enforce Django Host header rejection."
+    },
+    {
+      "name": "ALLOWED_URL_SCHEMES",
+      "source": "netbox/netbox/config/parameters.py:122",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "User URL policies are not customizable."
+    },
+    {
+      "name": "API_TOKEN_PEPPERS",
+      "source": "netbox/netbox/settings.py:84",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Credentials stay outside settings. Native session and token authentication use different mechanisms."
+    },
+    {
+      "name": "AUTH_PASSWORD_VALIDATORS",
+      "source": "netbox/netbox/settings.py:85",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Operator credentials use minimum lengths at startup. No customizable validator pipeline."
+    },
+    {
+      "name": "BANNER_BOTTOM",
+      "source": "netbox/netbox/config/parameters.py:54",
+      "disposition": "live",
+      "target": "BANNER_BOTTOM",
+      "notes": "Plain text for authenticated sessions. No Markdown rendering."
+    },
+    {
+      "name": "BANNER_LOGIN",
+      "source": "netbox/netbox/config/parameters.py:21",
+      "disposition": "live",
+      "target": "BANNER_LOGIN",
+      "notes": "Public plain text on the login page. No Markdown rendering."
+    },
+    {
+      "name": "BANNER_MAINTENANCE",
+      "source": "netbox/netbox/config/parameters.py:32",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No independently editable maintenance banner."
+    },
+    {
+      "name": "BANNER_TOP",
+      "source": "netbox/netbox/config/parameters.py:43",
+      "disposition": "live",
+      "target": "BANNER_TOP",
+      "notes": "Plain text for authenticated sessions. No Markdown rendering."
+    },
+    {
+      "name": "BASE_PATH",
+      "source": "netbox/netbox/settings.py:96",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "All routes are mounted at the root."
+    },
+    {
+      "name": "BULK_UPDATE_CHUNK_SIZE",
+      "source": "netbox/netbox/settings.py:97",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "A batch accepts up to 1000 objects. There is no configurable chunk size."
+    },
+    {
+      "name": "CENSUS_REPORTING_ENABLED",
+      "source": "netbox/netbox/settings.py:103",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No upstream telemetry or release checking service."
+    },
+    {
+      "name": "CHANGELOG_RETAIN_CREATE_LAST_UPDATE",
+      "source": "netbox/netbox/config/parameters.py:187",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No automatic change-log retention policy."
+    },
+    {
+      "name": "CHANGELOG_RETENTION",
+      "source": "netbox/netbox/config/parameters.py:180",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No automatic change-log retention policy."
+    },
+    {
+      "name": "CHANGELOG_SKIP_EMPTY_CHANGES",
+      "source": "netbox/netbox/settings.py:102",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Inventory mutations record changes, including saves with unchanged data."
+    },
+    {
+      "name": "COPILOT_ENABLED",
+      "source": "netbox/netbox/config/parameters.py:206",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No Copilot integration."
+    },
+    {
+      "name": "CORS_ORIGIN_ALLOW_ALL",
+      "source": "netbox/netbox/settings.py:104",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "No configurable cross-origin response headers."
+    },
+    {
+      "name": "CORS_ORIGIN_REGEX_WHITELIST",
+      "source": "netbox/netbox/settings.py:105",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "No configurable cross-origin response headers."
+    },
+    {
+      "name": "CORS_ORIGIN_WHITELIST",
+      "source": "netbox/netbox/settings.py:106",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "No configurable cross-origin response headers."
+    },
+    {
+      "name": "CSRF_COOKIE_NAME",
+      "source": "netbox/netbox/settings.py:107",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Cookie writes require an XMLHttpRequest header and reject cross-site fetches. No Django CSRF cookie."
+    },
+    {
+      "name": "CSRF_COOKIE_SECURE",
+      "source": "netbox/netbox/settings.py:110",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Cookie writes require an XMLHttpRequest header and reject cross-site fetches. No Django CSRF cookie."
+    },
+    {
+      "name": "CSRF_TRUSTED_ORIGINS",
+      "source": "netbox/netbox/settings.py:111",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Cookie writes require an XMLHttpRequest header and reject cross-site fetches. No Django CSRF cookie."
+    },
+    {
+      "name": "CUSTOM_VALIDATORS",
+      "source": "netbox/netbox/config/parameters.py:149",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No runtime model customization or imported Python hooks."
+    },
+    {
+      "name": "DATABASE",
+      "source": "netbox/netbox/settings.py:76",
+      "disposition": "deployment",
+      "target": "PG* or DATABASE_URL",
+      "notes": "Single PostgreSQL connection pool. No alternate databases."
+    },
+    {
+      "name": "DATABASES",
+      "source": "netbox/netbox/settings.py:76",
+      "disposition": "deployment",
+      "target": "PG* or DATABASE_URL",
+      "notes": "Single PostgreSQL connection pool. No alternate databases."
+    },
+    {
+      "name": "DATABASE_ROUTERS",
+      "source": "netbox/netbox/settings.py:114",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No pluggable routing backend."
+    },
+    {
+      "name": "DATA_UPLOAD_MAX_MEMORY_SIZE",
+      "source": "netbox/netbox/settings.py:112",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "The JSON request body limit is 4 MiB. YAML imports have a separate 2 MiB limit."
+    },
+    {
+      "name": "DEBUG",
+      "source": "netbox/netbox/settings.py:116",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "No runtime developer controls. Errors omit stack traces from HTTP responses."
+    },
+    {
+      "name": "DEFAULT_DASHBOARD",
+      "source": "netbox/netbox/settings.py:117",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Browser-local customization does not provide operator-defined structured defaults."
+    },
+    {
+      "name": "DEFAULT_LANGUAGE",
+      "source": "netbox/netbox/settings.py:164",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "The interface uses English only."
+    },
+    {
+      "name": "DEFAULT_PERMISSIONS",
+      "source": "netbox/netbox/settings.py:118",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Operator and optional reader roles have fixed access. No general object permission editor."
+    },
+    {
+      "name": "DEFAULT_USER_PREFERENCES",
+      "source": "netbox/netbox/config/parameters.py:171",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Browser-local customization does not provide operator-defined structured defaults."
+    },
+    {
+      "name": "DEVELOPER",
+      "source": "netbox/netbox/settings.py:140",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "No runtime developer controls. Errors omit stack traces from HTTP responses."
+    },
+    {
+      "name": "DISK_BASE_UNIT",
+      "source": "netbox/netbox/settings.py:230",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Storage and memory unit bases are not configurable."
+    },
+    {
+      "name": "DOCS_ROOT",
+      "source": "netbox/netbox/settings.py:141",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No configurable documentation server."
+    },
+    {
+      "name": "EMAIL",
+      "source": "netbox/netbox/settings.py:142",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Email notifications are unavailable."
+    },
+    {
+      "name": "ENFORCE_GLOBAL_UNIQUE",
+      "source": "netbox/netbox/config/parameters.py:67",
+      "disposition": "live",
+      "target": "ENFORCE_GLOBAL_UNIQUE",
+      "notes": "Global IPAM uniqueness for subsequent writes. A stored value overrides the deployment default."
+    },
+    {
+      "name": "EVENTS_PIPELINE",
+      "source": "netbox/netbox/settings.py:144",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Event pipelines and webhook delivery are unavailable."
+    },
+    {
+      "name": "EXEMPT_VIEW_PERMISSIONS",
+      "source": "netbox/netbox/settings.py:147",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Operator and optional reader roles have fixed access. No general object permission editor."
+    },
+    {
+      "name": "FIELD_CHOICES",
+      "source": "netbox/netbox/settings.py:148",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No runtime model customization or imported Python hooks."
+    },
+    {
+      "name": "FILE_UPLOAD_MAX_MEMORY_SIZE",
+      "source": "netbox/netbox/settings.py:149",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "The JSON request body limit is 4 MiB. YAML imports have a separate 2 MiB limit."
+    },
+    {
+      "name": "GRAPHQL_DEFAULT_VERSION",
+      "source": "netbox/netbox/settings.py:150",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "GraphQL is unavailable."
+    },
+    {
+      "name": "GRAPHQL_ENABLED",
+      "source": "netbox/netbox/config/parameters.py:215",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "GraphQL is unavailable."
+    },
+    {
+      "name": "GRAPHQL_MAX_ALIASES",
+      "source": "netbox/netbox/settings.py:151",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "GraphQL is unavailable."
+    },
+    {
+      "name": "GRAPHQL_MAX_QUERY_DEPTH",
+      "source": "netbox/netbox/settings.py:152",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "GraphQL is unavailable."
+    },
+    {
+      "name": "HOSTNAME",
+      "source": "netbox/netbox/settings.py:153",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "The runtime hostname is derived from the OS."
+    },
+    {
+      "name": "HTTP_CLIENT_IP_HEADERS",
+      "source": "netbox/netbox/settings.py:154",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Rate limiting uses the request IP. No configurable proxy header list."
+    },
+    {
+      "name": "HTTP_PROXIES",
+      "source": "netbox/netbox/settings.py:159",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No matching application network configuration."
+    },
+    {
+      "name": "INTERNAL_IPS",
+      "source": "netbox/netbox/settings.py:160",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No matching application network configuration."
+    },
+    {
+      "name": "ISOLATED_DEPLOYMENT",
+      "source": "netbox/netbox/settings.py:161",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No matching application network configuration."
+    },
+    {
+      "name": "JINJA2_FILTERS",
+      "source": "netbox/netbox/settings.py:163",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No Jinja execution or custom filter loading."
+    },
+    {
+      "name": "JINJA_ENVIRONMENT_PARAMS",
+      "source": "netbox/netbox/settings.py:162",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No Jinja execution or custom filter loading."
+    },
+    {
+      "name": "JINJA_FILTERS",
+      "source": "netbox/netbox/settings.py:163",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No Jinja execution or custom filter loading."
+    },
+    {
+      "name": "JOB_RETENTION",
+      "source": "netbox/netbox/config/parameters.py:222",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No RQ job workers or queues."
+    },
+    {
+      "name": "LOGGING",
+      "source": "netbox/netbox/settings.py:166",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Diagnostics use application-defined output with limited error metadata."
+    },
+    {
+      "name": "LOGIN_FORM_HIDDEN",
+      "source": "netbox/netbox/settings.py:170",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "The local login form is available. Application access requires authentication. Session cookies use server-side expiry."
+    },
+    {
+      "name": "LOGIN_PERSISTENCE",
+      "source": "netbox/netbox/settings.py:167",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "The local login form is available. Application access requires authentication. Session cookies use server-side expiry."
+    },
+    {
+      "name": "LOGIN_REQUIRED",
+      "source": "netbox/netbox/settings.py:168",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "The local login form is available. Application access requires authentication. Session cookies use server-side expiry."
+    },
+    {
+      "name": "LOGIN_TIMEOUT",
+      "source": "netbox/netbox/settings.py:169",
+      "disposition": "live",
+      "target": "SESSION_COOKIE_AGE",
+      "notes": "Adapted from settings.py line 456. New sessions receive a bounded server-side lifetime."
+    },
+    {
+      "name": "LOGOUT_REDIRECT_URL",
+      "source": "netbox/netbox/settings.py:171",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No configurable logout redirect."
+    },
+    {
+      "name": "MAINTENANCE_MODE",
+      "source": "netbox/netbox/config/parameters.py:199",
+      "disposition": "live",
+      "target": "MAINTENANCE_MODE",
+      "notes": "Rejects inventory writes. Settings remain writable by the operator."
+    },
+    {
+      "name": "MAPS_URL",
+      "source": "netbox/netbox/config/parameters.py:229",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No customizable map provider."
+    },
+    {
+      "name": "MAX_PAGE_SIZE",
+      "source": "netbox/netbox/config/parameters.py:141",
+      "disposition": "live",
+      "target": "MAX_PAGE_SIZE",
+      "notes": "Whole numbers from 1 to 1000. Default page size cannot exceed the maximum."
+    },
+    {
+      "name": "MEDIA_ROOT",
+      "source": "netbox/netbox/settings.py:172",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No uploaded media storage backend."
+    },
+    {
+      "name": "METRICS_ENABLED",
+      "source": "netbox/netbox/settings.py:173",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No configurable metrics endpoint."
+    },
+    {
+      "name": "PAGINATE_COUNT",
+      "source": "netbox/netbox/config/parameters.py:135",
+      "disposition": "live",
+      "target": "PAGINATE_COUNT",
+      "notes": "Whole numbers from 1 to 1000. Default page size cannot exceed the maximum."
+    },
+    {
+      "name": "PLUGINS",
+      "source": "netbox/netbox/settings.py:174",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No upstream plugin runtime."
+    },
+    {
+      "name": "PLUGINS_CATALOG_CONFIG",
+      "source": "netbox/netbox/settings.py:176",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No upstream plugin runtime."
+    },
+    {
+      "name": "PLUGINS_CONFIG",
+      "source": "netbox/netbox/settings.py:175",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No upstream plugin runtime."
+    },
+    {
+      "name": "POWERFEED_DEFAULT_AMPERAGE",
+      "source": "netbox/netbox/config/parameters.py:106",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "New power feeds default to 15 A."
+    },
+    {
+      "name": "POWERFEED_DEFAULT_MAX_UTILIZATION",
+      "source": "netbox/netbox/config/parameters.py:113",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "New power feeds default to 80 percent."
+    },
+    {
+      "name": "POWERFEED_DEFAULT_VOLTAGE",
+      "source": "netbox/netbox/config/parameters.py:99",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "New power feeds default to 120 V."
+    },
+    {
+      "name": "PREFER_IPV4",
+      "source": "netbox/netbox/config/parameters.py:74",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Primary address display prefers IPv6 when available."
+    },
+    {
+      "name": "PROTECTION_RULES",
+      "source": "netbox/netbox/config/parameters.py:159",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No runtime model customization or imported Python hooks."
+    },
+    {
+      "name": "PROXY_ROUTERS",
+      "source": "netbox/netbox/settings.py:177",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No pluggable routing backend."
+    },
+    {
+      "name": "QUEUE_MAPPINGS",
+      "source": "netbox/netbox/settings.py:178",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No RQ job workers or queues."
+    },
+    {
+      "name": "RACK_ELEVATION_DEFAULT_UNIT_HEIGHT",
+      "source": "netbox/netbox/config/parameters.py:83",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No configurable rack elevation output."
+    },
+    {
+      "name": "RACK_ELEVATION_DEFAULT_UNIT_WIDTH",
+      "source": "netbox/netbox/config/parameters.py:90",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No configurable rack elevation output."
+    },
+    {
+      "name": "RAM_BASE_UNIT",
+      "source": "netbox/netbox/settings.py:233",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Storage and memory unit bases are not configurable."
+    },
+    {
+      "name": "REDIS",
+      "source": "netbox/netbox/settings.py:179",
+      "disposition": "deployment",
+      "target": "REDIS_HOST, REDIS_PASSWORD or REDIS_URL",
+      "notes": "One Redis-compatible session and rate-limit store. Separate task queues are unsupported."
+    },
+    {
+      "name": "RELEASE_CHECK_URL",
+      "source": "netbox/netbox/settings.py:180",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No upstream telemetry or release checking service."
+    },
+    {
+      "name": "REMOTE_AUTH_AUTO_CREATE_GROUPS",
+      "source": "netbox/netbox/settings.py:181",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_AUTO_CREATE_USER",
+      "source": "netbox/netbox/settings.py:182",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_BACKEND",
+      "source": "netbox/netbox/settings.py:183",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_DEFAULT_GROUPS",
+      "source": "netbox/netbox/settings.py:184",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_DEFAULT_PERMISSIONS",
+      "source": "netbox/netbox/settings.py:185",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_ENABLED",
+      "source": "netbox/netbox/settings.py:186",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_GROUP_HEADER",
+      "source": "netbox/netbox/settings.py:187",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_GROUP_SEPARATOR",
+      "source": "netbox/netbox/settings.py:188",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_GROUP_SYNC_ENABLED",
+      "source": "netbox/netbox/settings.py:189",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_HEADER",
+      "source": "netbox/netbox/settings.py:190",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_SUPERUSERS",
+      "source": "netbox/netbox/settings.py:192",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_SUPERUSER_GROUPS",
+      "source": "netbox/netbox/settings.py:191",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_USER_EMAIL",
+      "source": "netbox/netbox/settings.py:193",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_USER_FIRST_NAME",
+      "source": "netbox/netbox/settings.py:194",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REMOTE_AUTH_USER_LAST_NAME",
+      "source": "netbox/netbox/settings.py:195",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "REPORTS_ROOT",
+      "source": "netbox/netbox/settings.py:197",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No upstream report or script execution."
+    },
+    {
+      "name": "RQ",
+      "source": "netbox/netbox/settings.py:198",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No RQ job workers or queues."
+    },
+    {
+      "name": "RQ_DEFAULT_TIMEOUT",
+      "source": "netbox/netbox/settings.py:206",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No RQ job workers or queues."
+    },
+    {
+      "name": "RQ_RETRY_INTERVAL",
+      "source": "netbox/netbox/settings.py:207",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No RQ job workers or queues."
+    },
+    {
+      "name": "RQ_RETRY_MAX",
+      "source": "netbox/netbox/settings.py:208",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No RQ job workers or queues."
+    },
+    {
+      "name": "SCRIPTS_ROOT",
+      "source": "netbox/netbox/settings.py:209",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No upstream report or script execution."
+    },
+    {
+      "name": "SEARCH_BACKEND",
+      "source": "netbox/netbox/settings.py:210",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Search is implemented against the inventory snapshot."
+    },
+    {
+      "name": "SECRET_KEY",
+      "source": "netbox/netbox/settings.py:211",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Credentials stay outside settings. Native session and token authentication use different mechanisms."
+    },
+    {
+      "name": "SECURE_HSTS_INCLUDE_SUBDOMAINS",
+      "source": "netbox/netbox/settings.py:212",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No application setting for HSTS or TLS redirects."
+    },
+    {
+      "name": "SECURE_HSTS_PRELOAD",
+      "source": "netbox/netbox/settings.py:213",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No application setting for HSTS or TLS redirects."
+    },
+    {
+      "name": "SECURE_HSTS_SECONDS",
+      "source": "netbox/netbox/settings.py:214",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No application setting for HSTS or TLS redirects."
+    },
+    {
+      "name": "SECURE_SSL_REDIRECT",
+      "source": "netbox/netbox/settings.py:215",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No application setting for HSTS or TLS redirects."
+    },
+    {
+      "name": "SENTRY_CONFIG",
+      "source": "netbox/netbox/settings.py:216",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No Sentry integration."
+    },
+    {
+      "name": "SENTRY_ENABLED",
+      "source": "netbox/netbox/settings.py:217",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No Sentry integration."
+    },
+    {
+      "name": "SENTRY_TAGS",
+      "source": "netbox/netbox/settings.py:218",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No Sentry integration."
+    },
+    {
+      "name": "SESSION_COOKIE_NAME",
+      "source": "netbox/netbox/settings.py:219",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "The browser session cookie name is sessionid."
+    },
+    {
+      "name": "SESSION_COOKIE_SECURE",
+      "source": "netbox/netbox/settings.py:221",
+      "disposition": "deployment",
+      "target": "COOKIE_SECURE",
+      "notes": "Secure cookie flag, enabled by default."
+    },
+    {
+      "name": "SESSION_FILE_PATH",
+      "source": "netbox/netbox/settings.py:222",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "Sessions use the Redis-compatible store."
+    },
+    {
+      "name": "SOCIAL_AUTH_*",
+      "source": "netbox/netbox/settings.py:760",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Infralynx offers native LDAPS and OpenID Connect controls. This exact Django setting is unsupported."
+    },
+    {
+      "name": "STORAGES",
+      "source": "netbox/netbox/settings.py:225",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No uploaded media storage backend."
+    },
+    {
+      "name": "STORAGE_BACKEND",
+      "source": "netbox/netbox/settings.py:223",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No uploaded media storage backend."
+    },
+    {
+      "name": "STORAGE_CONFIG",
+      "source": "netbox/netbox/settings.py:224",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No uploaded media storage backend."
+    },
+    {
+      "name": "STREAMING_EXPORTS",
+      "source": "netbox/netbox/settings.py:143",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No configurable streaming export pipeline."
+    },
+    {
+      "name": "SWIFT_*",
+      "source": "netbox/netbox/settings.py:374",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "No uploaded media storage backend."
+    },
+    {
+      "name": "TIME_ZONE",
+      "source": "netbox/netbox/settings.py:226",
+      "disposition": "live",
+      "target": "TIME_ZONE",
+      "notes": "IANA zone for client display. API timestamps remain in UTC."
+    },
+    {
+      "name": "TRANSLATION_ENABLED",
+      "source": "netbox/netbox/settings.py:227",
+      "disposition": "fixed",
+      "target": null,
+      "notes": "The interface uses English only."
+    },
+    {
+      "name": "WEBHOOK_DEFAULT_TIMEOUT",
+      "source": "netbox/netbox/settings.py:228",
+      "disposition": "unsupported",
+      "target": null,
+      "notes": "Event pipelines and webhook delivery are unavailable."
+    }
+  ],
+  "targetOnly": [
+    {
+      "name": "DATE_FORMAT",
+      "disposition": "live",
+      "notes": "One of YYYY-MM-DD, MM/DD/YYYY or DD/MM/YYYY. Applies to display only."
+    }
+  ]
+}

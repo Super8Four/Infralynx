@@ -1,0 +1,132 @@
+{
+  "netbox": {
+    "revision": "7bc9aa6a9edf6f4f1ef0fa8fc226babfb3c5bb8e",
+    "files": 2329,
+    "directories": 383,
+    "bytes": 72552379,
+    "byKind": {
+      "browser": 55,
+      "bundle": 13,
+      "command": 17,
+      "documentation": 315,
+      "font": 71,
+      "image": 8,
+      "license": 2,
+      "metadata": 38,
+      "migration": 305,
+      "other": 17,
+      "packaging": 7,
+      "python": 781,
+      "schema": 2,
+      "shell": 6,
+      "style": 23,
+      "template": 409,
+      "test": 213,
+      "translation": 34,
+      "workflow": 13
+    },
+    "submodules": [],
+    "lfsPointers": [],
+    "symbolicLinks": []
+  },
+  "deviceLibrary": {
+    "revision": "bdb50c3783d392308ebba5384b179e4ec15dc523",
+    "files": 23296,
+    "directories": 803,
+    "bytes": 1132907968,
+    "byKind": {
+      "device-types": 17758,
+      "documentation": 2,
+      "image": 3203,
+      "license": 1,
+      "metadata": 11,
+      "module-bay-types": 6,
+      "module-types": 2132,
+      "other": 1,
+      "packaging": 1,
+      "python": 4,
+      "rack-types": 155,
+      "schema": 7,
+      "test": 10,
+      "workflow": 5
+    },
+    "submodules": [],
+    "lfsPointers": [],
+    "symbolicLinks": []
+  },
+  "sourceMapping": {
+    "IMPLEMENTED": 76,
+    "NOT STARTED": 2253
+  },
+  "exactCopies": 74,
+  "api": {
+    "version": "4.7.7",
+    "paths": 322,
+    "operations": 1256,
+    "schemaDefinitions": 1111
+  },
+  "apps": [
+    "core",
+    "account",
+    "circuits",
+    "dcim",
+    "ipam",
+    "extras",
+    "tenancy",
+    "users",
+    "utilities",
+    "virtualization",
+    "vpn",
+    "wireless"
+  ],
+  "staticAnalysis": {
+    "definitionTotals": {
+      "class": 7133,
+      "def": 11604
+    },
+    "testFunctions": 6104,
+    "migrations": 302,
+    "importEdges": 5213,
+    "pythonDirect": 45,
+    "pythonTests": 3,
+    "frontendLockEntries": 503,
+    "unresolvedYarnSelectors": [],
+    "frontendDependencies": 19
+  },
+  "features": 3588,
+  "featureGroups": {
+    "api": 145,
+    "auth": 10,
+    "browser": 51,
+    "command": 21,
+    "doc": 86,
+    "env": 3,
+    "graphql": 260,
+    "job": 11,
+    "library": 4,
+    "locale": 17,
+    "middleware": 7,
+    "model": 150,
+    "mount": 24,
+    "pagination": 3,
+    "plugin": 9,
+    "registry": 16,
+    "rest": 1256,
+    "route": 13,
+    "search": 98,
+    "setting": 123,
+    "storage": 4,
+    "tab": 6,
+    "ui": 1271
+  },
+  "implementation": {
+    "IMPLEMENTED": 5,
+    "IN PROGRESS": 2091,
+    "NOT STARTED": 1492
+  },
+  "verification": {
+    "IN PROGRESS": 1988,
+    "NOT STARTED": 1599,
+    "VERIFIED": 1
+  }
+}

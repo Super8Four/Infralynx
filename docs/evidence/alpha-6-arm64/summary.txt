@@ -1,0 +1,48 @@
+UX mobile-dark-login {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-home {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":21,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-map {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":21,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-ip-address {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":21,"controlEdges":null,"sameTab":true,"errors":0,"pass":true}
+UX mobile address map drill-down passed
+UX mobile-dark-readme {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":null,"sameTab":true,"errors":0,"pass":true}
+UX mobile README and Dashboard opened in one tab
+UX mobile-dark-device-types {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-add-device-type {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":null,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-import-device-types {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":null,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-library {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":8.12,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile library preview passed
+UX mobile-dark-sites {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-explorer {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-settings {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile time zone dropdown and reset passed
+UX mobile-dark-settings-inventory {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-settings-branching {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-settings-sessions {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-settings-banners {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-settings-sign-in-method {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile-dark-branches {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX mobile branch graph navigation and read-only diff passed
+UX desktop-dark-login {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-home {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":21,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-map {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":21,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-ip-address {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":21,"controlEdges":null,"sameTab":true,"errors":0,"pass":true}
+UX desktop address map drill-down passed
+UX desktop-dark-readme {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":null,"sameTab":true,"errors":0,"pass":true}
+UX desktop README and Dashboard opened in one tab
+UX desktop-dark-device-types {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-add-device-type {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":null,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-import-device-types {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":null,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-library {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":8.12,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop library preview passed
+UX desktop-dark-sites {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-explorer {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-settings {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop time zone dropdown and reset passed
+UX desktop-dark-settings-inventory {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-settings-branching {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-settings-sessions {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-settings-banners {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-settings-sign-in-method {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop-dark-branches {"theme":"dark","overflow":0,"outside":[],"logos":true,"brand":true,"contrast":6.33,"controlEdges":6.48,"sameTab":true,"errors":0,"pass":true}
+UX desktop branch graph navigation and read-only diff passed
+UX failed 0
+{"total":18,"matched":13,"failed":5,"exact":7,"cleanup":["deleted","deleted"]}

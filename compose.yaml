@@ -1,76 +1,134 @@
-name: infralynx
-
 services:
-  postgres:
-    image: postgres:18-bookworm
-    environment:
-      POSTGRES_DB: ${POSTGRES_DB:-infralynx}
-      POSTGRES_USER: ${POSTGRES_USER:-infralynx}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
-    volumes:
-      - postgres-data:/var/lib/postgresql
-    healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}']
-      interval: 5s
-      timeout: 5s
-      retries: 10
+  database:
+    image: postgres:17-bookworm
     restart: unless-stopped
-
-  migrate:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
-    command: ['node', 'apps/api/dist/db/migrate.js']
     environment:
-      NODE_ENV: production
-      DATABASE_URL: postgresql://${POSTGRES_USER:-infralynx}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-infralynx}
-      SESSION_SECRET: ${SESSION_SECRET:-development-only-secret-change-me-now}
-    depends_on:
-      postgres:
-        condition: service_healthy
-    restart: 'no'
-
-  api:
-    build:
-      context: .
-      dockerfile: apps/api/Dockerfile
-    environment:
-      NODE_ENV: production
-      API_PORT: 3000
-      DATABASE_URL: postgresql://${POSTGRES_USER:-infralynx}:${POSTGRES_PASSWORD:-change-me}@postgres:5432/${POSTGRES_DB:-infralynx}
-      SESSION_SECRET: ${SESSION_SECRET:-development-only-secret-change-me-now}
-      STORAGE_DRIVER: local
-      STORAGE_LOCAL_PATH: /data/storage
+      POSTGRES_USER: infralynx
+      POSTGRES_DB: infralynx
+      POSTGRES_PASSWORD_FILE: /run/secrets/db_password
+    secrets: [db_password]
     volumes:
-      - file-storage:/data/storage
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
+      - db_data:/var/lib/postgresql/data
+    networks: [backend]
     healthcheck:
       test:
         [
-          'CMD',
-          'node',
-          '-e',
-          "fetch('http://127.0.0.1:3000/health/ready').then(r=>{if(!r.ok)process.exit(1)})",
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "infralynx",
+          "-d",
+          "infralynx",
+        ]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+      start_period: 10s
+
+  cache:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    user: "999:999"
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [backend]
+    secrets: [cache_password]
+    # Pass the secret over stdin, keeping it out of the server command line.
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        key="$$(cat /run/secrets/cache_password)"
+        case "$$key" in ''|*[!0-9a-fA-F]*) exit 1;; esac
+        test "$${#key}" -ge 32
+        exec valkey-server - <<EOF
+        save ""
+        appendonly no
+        requirepass $$key
+        EOF
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - >-
+          printf 'AUTH %s\nPING\n' "$$(cat /run/secrets/cache_password)"
+          | valkey-cli --raw -h 127.0.0.1 | grep -qx PONG
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  app:
+    build:
+      context: .
+      target: runtime
+    restart: unless-stopped
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    networks: [frontend, backend]
+    depends_on:
+      database:
+        condition: service_healthy
+      cache:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${INFRALYNX_PORT:-8300}:3000"
+    environment:
+      ADMIN_USERNAME: "${INFRALYNX_ADMIN_USERNAME:?Set INFRALYNX_ADMIN_USERNAME in .env}"
+      PGHOST: database
+      PGUSER: infralynx
+      PGDATABASE: infralynx
+      REDIS_HOST: cache
+      PUBLIC_URL: "http://127.0.0.1:${INFRALYNX_PORT:-8300}"
+      COOKIE_SECURE: "false"
+    secrets:
+      [db_password, cache_password, admin_password, api_token, read_token]
+    command:
+      - /bin/sh
+      - -ec
+      - |
+        PGPASSWORD="$$(cat /run/secrets/db_password)"
+        REDIS_PASSWORD="$$(cat /run/secrets/cache_password)"
+        ADMIN_PASSWORD="$$(cat /run/secrets/admin_password)"
+        API_TOKEN="$$(cat /run/secrets/api_token)"
+        READ_TOKEN="$$(cat /run/secrets/read_token)"
+        test "$${#PGPASSWORD}" -ge 32
+        test "$${#REDIS_PASSWORD}" -ge 32
+        test "$${#READ_TOKEN}" -ge 32
+        export PGPASSWORD
+        node dist/migrate.js
+        export REDIS_PASSWORD ADMIN_PASSWORD API_TOKEN READ_TOKEN
+        exec node dist/main.js
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "node",
+          "-e",
+          "fetch('http://127.0.0.1:3000/health/ready').then(r=>process.exit(r.ok ? 0 : 1)).catch(()=>process.exit(1))",
         ]
       interval: 10s
       timeout: 5s
-      retries: 5
-      start_period: 10s
-    restart: unless-stopped
+      retries: 12
+      start_period: 20s
 
-  web:
-    build:
-      context: .
-      dockerfile: apps/web/Dockerfile
-    ports:
-      - '${WEB_PORT:-8080}:80'
-    depends_on:
-      api:
-        condition: service_healthy
-    restart: unless-stopped
+networks:
+  frontend: {}
+  backend:
+    internal: true
 
 volumes:
-  postgres-data:
-  file-storage:
+  db_data: {}
+
+secrets:
+  db_password:
+    file: "${INFRALYNX_SECRETS_DIR:?Set INFRALYNX_SECRETS_DIR in .env}/db_password"
+  cache_password:
+    file: "${INFRALYNX_SECRETS_DIR:?Set INFRALYNX_SECRETS_DIR in .env}/cache_password"
+  admin_password:
+    file: "${INFRALYNX_SECRETS_DIR:?Set INFRALYNX_SECRETS_DIR in .env}/admin_password"
+  api_token:
+    file: "${INFRALYNX_SECRETS_DIR:?Set INFRALYNX_SECRETS_DIR in .env}/api_token"
+  read_token:
+    file: "${INFRALYNX_SECRETS_DIR:?Set INFRALYNX_SECRETS_DIR in .env}/read_token"

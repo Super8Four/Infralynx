@@ -1,0 +1,477 @@
+/* One set of landmarks across login, navigation, inventory and API tools.
+   Semantic health and validation colors remain distinct from primary actions. */
+:root {
+  --gunmetal: #28333d;
+  --salty: #234058;
+  --crimson: #bb193d;
+  --lynx-ink: #263443;
+  --lynx-edge: #d4dde5;
+  --lynx-control-edge: #687f95;
+  --lynx-muted: #536479;
+  --lynx-wash: #f0f3f6;
+  --lynx-surface: white;
+  --lynx-link: #1f5378;
+  --lynx-focus: #b21d42;
+}
+html[data-bs-theme="dark"] {
+  --lynx-ink: #e7edf3;
+  --lynx-edge: #3b4a59;
+  --lynx-muted: #adbdcd;
+  --lynx-wash: #141e28;
+  --lynx-surface: #212e3a;
+  --lynx-link: #98c9ee;
+  --lynx-focus: #ff718c;
+}
+html[data-bs-theme] {
+  --tblr-body-color: var(--lynx-ink);
+  --tblr-body-bg: var(--lynx-wash);
+  --tblr-bg-surface: var(--lynx-surface);
+  --tblr-border-color: var(--lynx-edge);
+  --tblr-primary: var(--crimson);
+  --tblr-link-color: var(--lynx-link);
+  --tblr-primary-rgb: 187, 25, 61;
+  --tblr-secondary-color: var(--lynx-muted);
+}
+body {
+  color: var(--lynx-ink);
+  background: var(--lynx-wash);
+}
+#app .page-center {
+  background: radial-gradient(
+    ellipse at 50% 0%,
+    #335672,
+    #234058 41%,
+    #1e2a35 95%
+  );
+  min-height: 100dvh;
+}
+html[data-bs-theme="dark"] #app .page-center {
+  background:
+    radial-gradient(ellipse at 50% 32%, #23405899, transparent 61%),
+    linear-gradient(160deg, #142331, #111922 78%);
+}
+#app .page-center .lynx-brand,
+#app aside .lynx-brand {
+  color: #f6fafc;
+}
+#app .page-center .card {
+  border-radius: 14px;
+  border: 1px solid #ffffff20;
+  box-shadow: 0 18px 55px #08121e40;
+}
+#app .lynx-brand {
+  gap: 0.05em;
+}
+#app .lynx-brand img.lynx-signature {
+  width: 5.15em;
+  height: auto;
+  margin-inline-start: -0.16em;
+}
+#app .page-center .lynx-brand {
+  font-size: clamp(2.5rem, 11vw, 3.2rem);
+}
+#app .navbar-vertical .lynx-brand {
+  font-size: clamp(1.2rem, 4.9vw, 1.7rem);
+}
+#app .navbar-vertical .lynx-brand img:first-child {
+  width: 2.08em;
+  height: 2.08em;
+}
+#app .lynx-nav-icon {
+  display: block;
+  flex-shrink: 0;
+}
+#app #sidebar-menu .nav-link-title {
+  font-weight: 520;
+  letter-spacing: 0.005em;
+}
+#app .navbar-vertical .nav-link .nav-link-icon {
+  color: #b8d0e3 !important;
+  margin-right: 0.83rem;
+}
+#app .navbar-vertical .nav-link.active .nav-link-icon,
+#app .navbar-vertical .nav-item.active > .nav-link .nav-link-icon {
+  color: #ff7892 !important;
+}
+#app .navbar-vertical .nav-link:hover .nav-link-icon {
+  color: #fff !important;
+}
+#app .page-center .form-control {
+  min-height: 2.85rem;
+}
+#app .page-center .btn {
+  min-height: 2.8rem;
+  font-weight: 660;
+}
+#app .navbar-vertical {
+  --tblr-navbar-color: #e9f1f8;
+  --tblr-navbar-active-color: white;
+  --tblr-navbar-hover-color: white;
+  color: white;
+  background: linear-gradient(
+    163deg,
+    var(--salty),
+    #1e3548 48%,
+    var(--gunmetal)
+  );
+  border: 0;
+}
+#app .navbar-vertical .navbar-brand {
+  padding-block: 0.8rem !important;
+}
+#app .navbar-vertical .navbar-toggler {
+  color: #fff;
+}
+#app .navbar-vertical .nav-link,
+#app .navbar-vertical .nav-link-icon,
+#app .navbar-vertical #sidebar-menu .dropdown-item > a:not(.btn) {
+  color: #edf4fb !important;
+}
+#app .navbar-vertical .text-muted,
+#app .navbar-vertical .text-secondary,
+#app .navbar-vertical #sidebar-menu .btn {
+  color: #c2d1df !important;
+}
+#app #sidebar-menu .dropdown-menu {
+  background: #122a3d77;
+}
+#app #sidebar-menu .nav-link:hover,
+#app #sidebar-menu .dropdown-item:hover,
+#app #sidebar-menu .dropdown-item.active,
+#app #sidebar-menu .nav-item.active > .nav-link {
+  background: #ffffff15;
+  box-shadow: inset 3px 0 #fa4669;
+}
+#app #sidebar-menu .nav-link:focus-visible,
+#app #sidebar-menu a:focus-visible {
+  outline: 2px solid #ffd9e2;
+  outline-offset: -3px;
+}
+#app .btn-primary,
+#app .btn-primary:focus {
+  --tblr-primary-fg: #fff;
+  --tblr-btn-color: #fff;
+  color: #fff !important;
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+#app .btn-primary:hover,
+#app .btn-primary:active {
+  background: #9e1232;
+  border-color: #9e1232;
+  color: white;
+}
+#app .form-control:focus,
+#app .form-select:focus {
+  border-color: var(--lynx-focus);
+  box-shadow: 0 0 0 0.18rem #ba214329;
+}
+#app .form-check-input:checked {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+}
+#app .nav-tabs .nav-link.active {
+  color: var(--lynx-ink);
+  border-bottom-color: var(--lynx-focus);
+}
+#app #dashboard .card-header {
+  background: var(--salty) !important;
+  color: #fff !important;
+  min-height: 2.6rem;
+  border: 0;
+}
+#app #dashboard .text-bg-orange.card-header {
+  background: #ac1839 !important;
+}
+#app #dashboard .text-bg-green.card-header {
+  background: var(--gunmetal) !important;
+}
+#app #dashboard .card-title {
+  font-weight: 620 !important;
+}
+#app #dashboard .list-group-item {
+  padding-inline: 0.45rem !important;
+}
+#app #dashboard .list-group-item:hover {
+  color: var(--lynx-link);
+  background: var(--lynx-wash);
+}
+#app #dashboard strong {
+  color: var(--lynx-link);
+  font-variant-numeric: tabular-nums;
+}
+#app .card {
+  border-color: var(--lynx-edge);
+}
+#app .text-muted {
+  color: var(--lynx-muted) !important;
+}
+#app .page-wrapper .footer {
+  margin-top: auto;
+}
+/* Use one accent for the next action. Import, export and layout controls
+   have a quieter blue surface. Reserve semantic hues for real status. */
+#app .btn-cyan,
+#app .btn-purple,
+#app .btn-light,
+#app .btn-secondary:not(.btn-ghost) {
+  color: #f5faff !important;
+  background-color: #314f69;
+  border-color: #476783;
+}
+#app :is(.btn-cyan, .btn-purple, .btn-light, .btn-secondary):hover {
+  background-color: #41637f;
+  color: white !important;
+}
+#app .btn-outline-primary,
+#app .btn-outline-warning {
+  color: var(--lynx-link) !important;
+  border-color: #66849f;
+}
+#app .btn-outline-secondary {
+  color: var(--lynx-muted) !important;
+  border-color: #697d90;
+}
+#app
+  :is(
+    .btn-outline-primary,
+    .btn-outline-warning,
+    .btn-outline-secondary
+  ):hover {
+  color: white !important;
+  background-color: #375e80;
+  border-color: #426f96;
+}
+#app :is(.btn, .nav-link, .list-group-item) {
+  transition:
+    color 0.14s ease,
+    background-color 0.14s ease,
+    border-color 0.14s ease;
+}
+#app #object_list {
+  /* Contain absolutely positioned sort controls in the scrollable table.
+     Otherwise they extend the page beyond its mobile viewport. */
+  position: relative;
+  display: block;
+  overflow-x: auto !important;
+  overscroll-behavior-inline: contain;
+  max-width: 100%;
+  width: 100%;
+  min-width: 0;
+}
+#app .quicksearch {
+  overflow: hidden;
+  border: 1px solid var(--lynx-control-edge);
+  background: var(--lynx-surface);
+  border-radius: 0.44rem;
+}
+#app .quicksearch .form-control,
+#app .quicksearch .input-group-text {
+  border: none;
+  box-shadow: none;
+}
+#app .quicksearch:focus-within {
+  border-color: var(--lynx-focus);
+  box-shadow: 0 0 0 0.16rem #bb193d30;
+}
+#app #quicksearch_clear {
+  color: var(--lynx-muted) !important;
+  min-width: 2.4rem;
+  justify-content: center;
+}
+#app #quicksearch:placeholder-shown + #quicksearch_clear {
+  visibility: visible;
+  opacity: 0.45;
+}
+#app .navbar-vertical .nav-item.active > .nav-link::before,
+#app .navbar-vertical .nav-item.active::before {
+  background-color: #fa4669 !important;
+  border-color: #fa4669 !important;
+}
+#app .page-wrapper .footer #footer-stamp {
+  color: var(--lynx-muted);
+}
+#app .card-body .list-group-item:last-child {
+  border-bottom: none;
+}
+#app .btn:disabled {
+  opacity: 0.65;
+}
+#app .navbar-vertical .nav-link-title {
+  font-family: Inter, system-ui, sans-serif;
+}
+@media (max-width: 575.98px) {
+  #app #results > .col-auto:first-child {
+    width: 100%;
+  }
+  #app #results .quicksearch {
+    width: 100%;
+  }
+}
+#app #object_list table {
+  margin-bottom: 0;
+}
+#app .table-responsive {
+  min-width: 0;
+  overflow-x: auto;
+}
+#app :is(.form-control, .form-select, .input-group-text, .form-check-input) {
+  border-color: var(--lynx-control-edge);
+}
+#app :is(.form-control, .form-select)::placeholder {
+  color: var(--lynx-muted);
+  opacity: 1;
+}
+#app
+  :is(.form-text, .footer .text-secondary, .page-tabs .nav-link:not(.active)) {
+  color: var(--lynx-muted) !important;
+}
+#app fieldset {
+  min-inline-size: 0;
+}
+#app .page-wrapper .footer .container-fluid {
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+html[data-bs-theme="dark"] #app {
+  --lynx-wash: #131d27;
+  --lynx-surface: #1d2c39;
+  --lynx-edge: #35495c;
+  --lynx-control-edge: #839bb1;
+  --lynx-muted: #acbfd0;
+  --tblr-bg-surface: var(--lynx-surface);
+  --tblr-body-bg: var(--lynx-wash);
+  --tblr-bg-surface-secondary: #26394b;
+  --tblr-body-color: #e7eff7;
+  --tblr-link-color: #a3cff2;
+  --tblr-link-color-rgb: 163, 207, 242;
+  --tblr-link-hover-color: #d2e9fe;
+  --tblr-border-color: var(--lynx-edge);
+  --tblr-secondary-color: var(--lynx-muted);
+}
+html[data-bs-theme="dark"] #app .page-wrapper,
+html[data-bs-theme="dark"] #app .page-wrapper .page-body {
+  background: var(--lynx-wash);
+}
+html[data-bs-theme="dark"]
+  #app
+  :is(
+    .card,
+    .card-body,
+    .list-group-item,
+    header.navbar,
+    .page-header,
+    .dropdown-menu:not(#sidebar-menu .dropdown-menu)
+  ) {
+  background-color: var(--lynx-surface);
+  color: #e7eff7;
+  border-color: var(--lynx-edge);
+}
+html[data-bs-theme="dark"] #app .card-body {
+  border-radius: inherit;
+}
+html[data-bs-theme="dark"] #app .form-check-input:checked {
+  border-color: #ff9fb1;
+}
+html[data-bs-theme="dark"] #app .form-switch .form-check-input:not(:checked) {
+  --tblr-form-switch-bg: radial-gradient(circle, #b7cde0 54%, transparent 59%);
+  background-color: #141f2b;
+  background-size: 1.1rem 1.1rem;
+}
+html[data-bs-theme="dark"]
+  #app
+  :is(.btn-outline-secondary, .btn-outline-primary) {
+  border-color: var(--lynx-control-edge);
+}
+html[data-bs-theme="dark"] #app .btn-outline-danger:not(:hover) {
+  color: #ff91a5;
+  border-color: #ff91a5;
+}
+#app .badge.text-bg-primary {
+  color: white !important;
+}
+html[data-bs-theme="dark"]
+  #app
+  .card-header:not(.text-bg-secondary, .text-bg-green, .text-bg-orange) {
+  background-color: var(--salty);
+  color: #fff;
+}
+html[data-bs-theme="dark"]
+  #app
+  :is(.form-control, .form-select, .input-group-text) {
+  background-color: #141f2b;
+  color: #eef5fa;
+}
+html[data-bs-theme="dark"] #app .page-wrapper .table {
+  --tblr-table-bg: var(--lynx-surface);
+  --tblr-table-color: #e8eff7;
+  --tblr-table-hover-bg: #263e53;
+}
+html[data-bs-theme="dark"] #app #page-content .page-tabs .nav-link.active {
+  background: var(--lynx-wash);
+  box-shadow: inset 0 -2px #fc5374;
+}
+#app .navbar-vertical .nav-link {
+  min-height: 2.62rem;
+}
+#app .navbar-vertical .nav-link .nav-link-icon {
+  width: 1.4rem;
+}
+#app #dashboard .card-title {
+  letter-spacing: 0.006em;
+}
+#app #dashboard strong {
+  font-size: 0.84rem;
+  padding: 0.08rem 0.45rem;
+  border-radius: 5px;
+  background: var(--lynx-wash);
+}
+#app a:focus-visible,
+#app button:focus-visible,
+#app .form-check-input:focus-visible,
+#app #operation:focus-visible {
+  outline: 2px solid var(--lynx-focus);
+  outline-offset: 3px;
+}
+#page-content :is(input, textarea, select, button, a, [tabindex]) {
+  scroll-margin-block: 5rem 1rem;
+}
+#settings-form .form-select {
+  min-width: 0;
+  max-width: 100%;
+}
+#settings-form .form-check-label,
+#settings-form .form-switch .form-check-input {
+  cursor: pointer;
+}
+@media (max-width: 575.98px) {
+  #app .page-header .btn-list {
+    gap: 0.45rem;
+    margin-block-end: 0.3rem;
+  }
+  #app .quicksearch {
+    margin-inline-end: 0 !important;
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+  #app #object_list td[colspan] {
+    text-align: left !important;
+    padding-inline-start: 1rem;
+  }
+  #app
+    .page-wrapper
+    :is(.tab-pane, .tab-content, .row > *, .container-fluid, .page-body) {
+    min-width: 0;
+  }
+}
+@media (max-width: 991.98px) {
+  #app .navbar-vertical .navbar-brand {
+    padding-block: 0.18rem !important;
+  }
+  #app .navbar-vertical .navbar-toggler-icon {
+    filter: brightness(0) invert(1);
+  }
+  #app .navbar-vertical input[type="search"] {
+    color: var(--lynx-ink);
+  }
+}

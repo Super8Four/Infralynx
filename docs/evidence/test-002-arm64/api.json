@@ -1,0 +1,333 @@
+{
+  "writes": true,
+  "executionError": false,
+  "total": 18,
+  "matched": 16,
+  "failed": 2,
+  "exact": 10,
+  "cleanup": [
+    "deleted",
+    "deleted"
+  ],
+  "slug": "il-9927487a-a839-4a63-86fc-efbfea197e4e",
+  "cases": [
+    {
+      "name": "root",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        148,
+        33
+      ],
+      "bytes": [
+        549,
+        549
+      ],
+      "exact": false,
+      "differences": []
+    },
+    {
+      "name": "dcim",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        52,
+        11
+      ],
+      "bytes": [
+        3629,
+        3629
+      ],
+      "exact": false,
+      "differences": []
+    },
+    {
+      "name": "status",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        43,
+        6
+      ],
+      "bytes": [
+        456,
+        225
+      ],
+      "exact": false,
+      "differences": [
+        "$.body.django-version",
+        "$.body.hostname",
+        "$.body.installed_apps",
+        "$.body.netbox-version",
+        "$.body.netbox-full-version",
+        "$.body.plugins",
+        "$.body.python-version",
+        "$.body.rq-workers-running"
+      ]
+    },
+    {
+      "name": "unauthenticated",
+      "statuses": [
+        403,
+        403
+      ],
+      "ms": [
+        6,
+        3
+      ],
+      "bytes": [
+        58,
+        58
+      ],
+      "exact": true,
+      "differences": []
+    },
+    {
+      "name": "authenticated",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        95,
+        9
+      ],
+      "bytes": [
+        322,
+        316
+      ],
+      "exact": false,
+      "differences": [
+        "$.body.date_joined",
+        "$.body.last_login"
+      ]
+    },
+    {
+      "name": "sites",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        89,
+        5
+      ],
+      "bytes": [
+        52,
+        52
+      ],
+      "exact": true,
+      "differences": []
+    },
+    {
+      "name": "types",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        107,
+        6
+      ],
+      "bytes": [
+        52,
+        52
+      ],
+      "exact": true,
+      "differences": []
+    },
+    {
+      "name": "prefixes",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        117,
+        5
+      ],
+      "bytes": [
+        52,
+        52
+      ],
+      "exact": true,
+      "differences": []
+    },
+    {
+      "name": "negative-start",
+      "statuses": [
+        400,
+        400
+      ],
+      "ms": [
+        67,
+        5
+      ],
+      "bytes": [
+        62,
+        62
+      ],
+      "exact": true,
+      "differences": []
+    },
+    {
+      "name": "start-offset",
+      "statuses": [
+        400,
+        400
+      ],
+      "ms": [
+        72,
+        4
+      ],
+      "bytes": [
+        48,
+        48
+      ],
+      "exact": true,
+      "differences": []
+    },
+    {
+      "name": "start-ordering",
+      "statuses": [
+        400,
+        400
+      ],
+      "ms": [
+        97,
+        5
+      ],
+      "bytes": [
+        77,
+        77
+      ],
+      "exact": true,
+      "differences": []
+    },
+    {
+      "name": "empty-filter",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        92,
+        4
+      ],
+      "bytes": [
+        52,
+        52
+      ],
+      "exact": true,
+      "differences": []
+    },
+    {
+      "name": "create",
+      "statuses": [
+        201,
+        201
+      ],
+      "ms": [
+        148,
+        19
+      ],
+      "bytes": [
+        536,
+        530
+      ],
+      "exact": false,
+      "differences": []
+    },
+    {
+      "name": "read",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        90,
+        4
+      ],
+      "bytes": [
+        536,
+        530
+      ],
+      "exact": false,
+      "differences": []
+    },
+    {
+      "name": "patch",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        158,
+        12
+      ],
+      "bytes": [
+        537,
+        531
+      ],
+      "exact": false,
+      "differences": []
+    },
+    {
+      "name": "filtered-readback",
+      "statuses": [
+        200,
+        200
+      ],
+      "ms": [
+        105,
+        5
+      ],
+      "bytes": [
+        589,
+        583
+      ],
+      "exact": false,
+      "differences": []
+    },
+    {
+      "name": "delete",
+      "statuses": [
+        204,
+        204
+      ],
+      "ms": [
+        202,
+        18
+      ],
+      "bytes": [
+        0,
+        0
+      ],
+      "exact": true,
+      "differences": []
+    },
+    {
+      "name": "after-delete",
+      "statuses": [
+        404,
+        404
+      ],
+      "ms": [
+        83,
+        5
+      ],
+      "bytes": [
+        53,
+        53
+      ],
+      "exact": true,
+      "differences": []
+    }
+  ]
+}
