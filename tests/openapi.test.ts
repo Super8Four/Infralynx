@@ -171,6 +171,163 @@ test("Authenticated library search and detail use stable hexadecimal IDs and sep
   );
 });
 
+test("Repository sync, catalog browsing, image access and backup use separate contracts", () => {
+  const root = "/api/library/repositories/";
+  const definitions = root + "definitions/";
+  const detail = definitions + "{id}/";
+  const archive = root + "archive/";
+  const ajv = new Ajv2020({
+    strict: false,
+    validateFormats: false,
+    inlineRefs: false,
+  });
+  const routes = [
+    root,
+    definitions,
+    detail,
+    archive,
+    detail + "front/",
+    detail + "rear/",
+  ];
+  for (const path of routes) {
+    const item = paths[path];
+    assert.ok(
+      item.get && item.head && !item.put && !item.patch && !item.delete,
+    );
+    assert.equal(Boolean(item.post), path === root);
+    assert.ok(!item.parameters?.some((p) => p.name === "X-Infralynx-Branch"));
+    assert.ok(item.get.responses[403] && item.get.responses[503]);
+    assert.equal(item.get.security, undefined);
+    const image = path.endsWith("/front/") || path.endsWith("/rear/");
+    assert.match(item.get.description ?? "", /authenticated user/i);
+    assert.equal("content" in item.head.responses[200], false);
+    if (path === archive || image) {
+      const success = item.get.responses[200];
+      assert.ok("content" in success && success.content);
+      assert.deepEqual(
+        Object.keys(success.content).sort(),
+        image
+          ? ["image/jpeg", "image/png", "image/webp"]
+          : ["application/gzip"],
+      );
+      for (const media of Object.values(success.content))
+        assert.equal(media.schema.format, "binary");
+      if (path === archive) assert.ok(success.headers?.["Content-Disposition"]);
+    }
+  }
+  for (const path of [definitions, archive]) {
+    const name = paths[path].get?.parameters?.find((p) => p.name === "name");
+    assert.ok(name?.required && name.in === "query");
+  }
+  assert.equal(
+    paths[definitions].get?.parameters?.find((p) => p.name === "q")?.schema
+      .maxLength,
+    200,
+  );
+  const sync = paths[root].post;
+  assert.ok(sync?.requestBody && sync.responses[202] && !sync.responses[201]);
+  assert.match(sync.description ?? "", /operator/i);
+  const input = ajv.compile({
+    components,
+    ...sync.requestBody.content["application/json"].schema,
+  });
+  const name = "acme/devices";
+  for (const revision of ["HEAD", "releases/v1.2", "a".repeat(40)])
+    assert.ok(input({ name, revision }));
+  for (const body of [
+    { name },
+    { name, revision: "" },
+    { name, revision: "../main" },
+    { name, revision: "release//latest" },
+    { name, revision: "a".repeat(121) },
+    { name, revision: "_development" },
+    { name: "owner/.dot", revision: "HEAD" },
+    { name: "owner/..", revision: "HEAD" },
+    { name: "https://github.com/acme/repo", revision: "HEAD" },
+    { name, revision: "main", token: "unexpected" },
+  ])
+    assert.equal(input(body), false);
+  function result(path: string, method: "get" | "post" = "get") {
+    const success =
+      paths[path][method]?.responses[method === "get" ? 200 : 202];
+    assert.ok(success && "content" in success && success.content);
+    return ajv.compile({
+      components,
+      ...success.content["application/json"].schema,
+    });
+  }
+  const read = result(root),
+    accepted = result(root, "post");
+  const counts = { name, definitions: 30, images: 51 };
+  const job = { ...counts, status: "loading" };
+  const repo = {
+    ...counts,
+    revision: "main",
+    updated: "2026-01-02T04:30:00Z",
+    linked: 47,
+  };
+  assert.ok(read({ repositories: [repo], job: null }));
+  assert.ok(
+    read({
+      repositories: [repo],
+      job: { ...job, status: "failed", error: "Unavailable" },
+    }),
+  );
+  assert.ok(!read({ repositories: [{ ...repo, linked: -1 }], job: null }));
+  assert.ok(
+    accepted({ job }) &&
+      !accepted({ job: null }) &&
+      !accepted({ job: { ...job, status: "pending" } }),
+  );
+  const search = result(definitions),
+    get = result(detail);
+  const row = {
+    id: 41,
+    manufacturer: "Maker",
+    model: "Switch",
+    slug: "switch",
+    front: true,
+    rear: false,
+  };
+  const full = { ...row, yaml: "model: Switch" };
+  assert.ok(search({ count: 32, results: Array(25).fill(row) }));
+  assert.ok(!search({ count: 32, results: Array(26).fill(row) }));
+  assert.ok(!search({ count: 1, results: [full] }) && get(full) && !get(row));
+  assert.ok(!get({ ...full, id: "41" }) && !get({ ...full, id: 0 }));
+});
+
+test("Only device-type YAML imports advertise a repository definition ID", () => {
+  const ajv = new Ajv2020({ strict: false });
+  for (const kind of [
+    "module-types",
+    "rack-types",
+    "module-bay-types",
+    "device-types",
+  ]) {
+    const route = paths["/api/dcim/" + kind + "/import/"];
+    const input = route.post?.requestBody?.content["application/json"].schema;
+    assert.ok(input?.properties);
+    assert.equal(
+      Boolean(input.properties.repository_definition),
+      kind === "device-types",
+    );
+    if (kind === "device-types") {
+      const accepts = ajv.compile(input);
+      const body = { dry_run: true, yaml: "model: Switch" };
+      assert.ok(
+        accepts(body) && accepts({ ...body, repository_definition: 7 }),
+      );
+      for (const value of [null, 0, -1, 1.5, "7"])
+        assert.equal(accepts({ ...body, repository_definition: value }), false);
+      assert.ok(!accepts({ dry_run: true, repository_definition: 7 }));
+      assert.ok(
+        !accepts({ ...body, format: "infralynx", repository_definition: 7 }),
+      );
+      assert.ok(route.parameters?.some((p) => p.name === "X-Infralynx-Branch"));
+    }
+  }
+});
+
 test("Preferences expose two exact projections and settings require an operator", () => {
   const prefs = paths["/api/preferences/"],
     settings = paths["/api/settings/"];
@@ -478,6 +635,7 @@ test("Branch controls and inventory headers keep the main and branch operations 
       catalog.some((r) => path.startsWith("/api/" + r.path + "/")) ||
       path === "/api/search/" ||
       path === "/api/ipam/map/" ||
+      path === "/api/dcim/site-map/" ||
       path.startsWith("/api/dcim/cable-terminations/") ||
       path === "/api/dcim/connected-device/";
     assert.equal(Boolean(selected), expected, path);

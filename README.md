@@ -1,10 +1,10 @@
-# Infralynx · 0.1.0-alpha.7
+# Infralynx · 0.1.0-alpha.8
 
 Infralynx is a **partially converted** TypeScript implementation of [NetBox Community v4.7.7](https://github.com/netbox-community/netbox/tree/7bc9aa6a9edf6f4f1ef0fa8fc226babfb3c5bb8e). It runs on Node.js with Fastify, PostgreSQL and Valkey. The dark interface uses an original wireframe lynx, gunmetal, Salty Dog blue and crimson over Tabler styles. The upstream Django application runs separately for comparisons.
 
 **Use synthetic data only.** The storage schema, permissions, integrations and web interface differ from NetBox. Do not connect this build to a live NetBox database or use it as a production replacement.
 
-[Release notes](releases/v0.1.0-alpha.7.md) | [Changelog](CHANGELOG.md) | [Test report](TEST_REPORT.md) | [Contributing](CONTRIBUTING.md) | [Security](SECURITY.md)
+[Release notes](releases/v0.1.0-alpha.8.md) | [Changelog](CHANGELOG.md) | [Test report](TEST_REPORT.md) | [Contributing](CONTRIBUTING.md) | [Security](SECURITY.md)
 
 ## Run a private evaluation
 
@@ -12,9 +12,15 @@ Use the [Docker Compose guide](docs/PORTABLE.md) on a separate server or the [K3
 
 Follow [Optional demonstration inventory](docs/PORTABLE.md#3-optional-demonstration-inventory) to install example inventory and the sample branch graph.
 
+## What's new in alpha.8
+
+- [Map your sites](docs/SITE_MAP.md), select a pin to inspect inventory and use the new branch history to review planned changes.
+- [Create tags inline](docs/TAGS.md) and review [inventory prerequisites](docs/PREREQUISITES.md) before placing equipment.
+- Open **Settings → Device library** to sync a public GitHub catalog, search models, view elevation images, download a library-only backup or preview an import. See [repository exchange](docs/DEVICE_REPOS.md).
+
 ## Explore the dashboard
 
-![Address map with demonstration data](docs/evidence/alpha-7-arm64/desktop-dark-home-target.png)
+![Address map with demonstration data](docs/evidence/alpha-8-arm64/desktop-dark-home-target.png)
 
 Select an aggregate and choose a prefix or range. Each block shows a recorded address, a reservation, free space or a group of addresses. Point to a cell or focus it to see the DNS name and related records. Use **Customize dashboard** to name the dashboard and choose the visible widgets. Operator layouts persist across logins in PostgreSQL. Read-only layouts stay in the browser.
 
@@ -29,11 +35,11 @@ Open [Infralynx](http://127.0.0.1:8300/) on the Compose host or through a tunnel
 3. Choose **Device Type Library**, search by vendor or model and load the result into the YAML editor. Alternatively, paste a definition or upload a YAML file from the [community device type library](https://github.com/netbox-community/devicetype-library/tree/bdb50c3783d392308ebba5384b179e4ec15dc523/device-types). A [sample Eaton device](src/library/fixtures/eaton.yaml) is included.
 4. Choose **Dry Run** and check the manufacturer, model and component count. Choose **Submit** to save. Inspect the resulting device type and download the YAML export.
 
-For a device test, create a site and a device role, then create a device using the imported type. Check the resulting interfaces and other components. The importer also accepts rack types, module types and module bay types. Image files are outside the import workflow.
+For a device test, create a site and a device role, then create a device using the imported type. Check the resulting interfaces and other components. The importer also accepts rack types, module types and module bay types. The bundled snapshot contains YAML. Use Settings → Device library for repository images.
 
 ## Configure and inspect
 
-Open the Settings menu for Display, Inventory, Registries, Branching, Sessions, Banners or Sign-in method. Use [Settings](http://127.0.0.1:8300/admin/settings/) for operator preferences. [The settings guide](docs/SETTINGS.md) explains each field and the remaining configuration gaps. The [API explorer](http://127.0.0.1:8300/api/schema/swagger-ui/) accepts read-only requests using your login. Production secrets are never exposed through these pages.
+Open the Settings menu for Display, Inventory, Registries, Branching, Sessions, Banners Sign-in method or Device library. Use [Settings](http://127.0.0.1:8300/admin/settings/) for operator preferences. [The settings guide](docs/SETTINGS.md) explains each field and the remaining configuration gaps. The [API explorer](http://127.0.0.1:8300/api/schema/swagger-ui/) accepts read-only requests using your login. Production secrets are never exposed through these pages.
 
 ## Develop and verify
 

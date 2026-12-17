@@ -1,3 +1,4 @@
+import { siteLink } from "./site-map.js";
 import type {
   Control,
   Data,
@@ -592,6 +593,20 @@ export async function detail(
           <th scope="row">${caption(resource, k)}</th><td>${cell(resource, row, k, prefs)}</td>
         </tr>`,
         )}</tbody></table>
+      ${path === "dcim/sites" ? siteLink(row) : ""}
+      ${
+        path === deviceTypes
+          ? ["front", "rear"].map((side) => {
+              const url = row[side + "_image"];
+              return typeof url === "string" &&
+                /^\/api\/library\/repositories\/definitions\/\d+\/(front|rear)\/$/.test(
+                  url,
+                )
+                ? h`<figure class="p-3"><img loading="lazy" alt="${side} elevation" src="${url}" class="img-fluid"><figcaption>${title(side)} elevation</figcaption></figure>`
+                : "";
+            })
+          : ""
+      }
       </section>
       ${
         fields.comments

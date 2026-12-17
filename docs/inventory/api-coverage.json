@@ -12,6 +12,7 @@
     "query": "A computed handler requested a SQL query. Execution stopped before a connection.",
     "returned": "The dispatcher returned an in-memory result. No response payload is retained.",
     "library": "The dispatcher resolved the bundled Eaton definition by search or stable ID. No YAML is retained.",
+    "repositoryRejected": "The repository sync handler rejected a deliberately invalid name and revision with HTTP 400. No sync was started.",
     "registered": "Static Fastify registration in src/main.ts, including automatic HEAD for GET. No handler invoked.",
     "inline": "Static path and method branch in src/main.ts before inventory dispatch. No handler invoked.",
     "notFound": "Dispatcher returned 404 for the synthetic request.",
@@ -20,50 +21,50 @@
   "summary": {
     "catalogCollections": 109,
     "netboxPathCount": 322,
-    "localPathCount": 285,
+    "localPathCount": 292,
     "all": {
       "netbox": 1256,
-      "documented": 1584,
+      "documented": 1600,
       "matched": 1015,
       "unmatchedNetBox": 241,
-      "localOnly": 569,
+      "localOnly": 585,
       "routedUndocumented": 0,
       "documentedUnreachable": 0
     },
     "api": {
       "netbox": 1256,
-      "documented": 1576,
+      "documented": 1592,
       "matched": 1015,
       "unmatchedNetBox": 241,
-      "localOnly": 561,
+      "localOnly": 577,
       "routedUndocumented": 0,
       "documentedUnreachable": 0
     },
     "apiExcludingHeadAndOptions": {
       "netbox": 1256,
-      "documented": 1052,
+      "documented": 1060,
       "matched": 1015,
       "unmatchedNetBox": 241,
-      "localOnly": 37,
+      "localOnly": 45,
       "routedUndocumented": 0,
       "documentedUnreachable": 0
     },
     "byMethod": {
       "GET": {
         "netbox": 307,
-        "documented": 276,
+        "documented": 283,
         "matched": 246,
         "unmatchedNetBox": 61,
-        "localOnly": 30,
+        "localOnly": 37,
         "routedUndocumented": 0,
         "documentedUnreachable": 0
       },
       "POST": {
         "netbox": 152,
-        "documented": 124,
+        "documented": 125,
         "matched": 114,
         "unmatchedNetBox": 38,
-        "localOnly": 10,
+        "localOnly": 11,
         "routedUndocumented": 0,
         "documentedUnreachable": 0
       },
@@ -96,19 +97,19 @@
       },
       "HEAD": {
         "netbox": 0,
-        "documented": 276,
+        "documented": 283,
         "matched": 0,
         "unmatchedNetBox": 0,
-        "localOnly": 276,
+        "localOnly": 283,
         "routedUndocumented": 0,
         "documentedUnreachable": 0
       },
       "OPTIONS": {
         "netbox": 0,
-        "documented": 251,
+        "documented": 252,
         "matched": 0,
         "unmatchedNetBox": 0,
-        "localOnly": 251,
+        "localOnly": 252,
         "routedUndocumented": 0,
         "documentedUnreachable": 0
       }
@@ -170,10 +171,10 @@
       },
       "dcim": {
         "netbox": 481,
-        "documented": 488,
+        "documented": 489,
         "matched": 479,
         "unmatchedNetBox": 2,
-        "localOnly": 9,
+        "localOnly": 10,
         "routedUndocumented": 0,
         "documentedUnreachable": 0
       },
@@ -197,10 +198,10 @@
       },
       "library": {
         "netbox": 0,
-        "documented": 2,
+        "documented": 9,
         "matched": 0,
         "unmatchedNetBox": 0,
-        "localOnly": 2,
+        "localOnly": 9,
         "routedUndocumented": 0,
         "documentedUnreachable": 0
       },
@@ -5980,6 +5981,15 @@
       }
     },
     {
+      "key": "GET /api/dcim/site-map/",
+      "classification": "local-only",
+      "dispatch": "transaction",
+      "infralynx": {
+        "path": "/api/dcim/site-map/",
+        "operationId": "dcim_site_map_retrieve"
+      }
+    },
+    {
       "key": "GET /api/dcim/sites/",
       "classification": "matched",
       "dispatch": "transaction",
@@ -7060,6 +7070,60 @@
       "infralynx": {
         "path": "/api/library/",
         "operationId": "library_list"
+      }
+    },
+    {
+      "key": "GET /api/library/repositories/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/",
+        "operationId": "library_repositories_list"
+      }
+    },
+    {
+      "key": "GET /api/library/repositories/archive/",
+      "classification": "local-only",
+      "dispatch": "transaction",
+      "infralynx": {
+        "path": "/api/library/repositories/archive/",
+        "operationId": "library_repositories_archive"
+      }
+    },
+    {
+      "key": "GET /api/library/repositories/definitions/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/definitions/",
+        "operationId": "library_repository_definitions_list"
+      }
+    },
+    {
+      "key": "GET /api/library/repositories/definitions/{}/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/definitions/{id}/",
+        "operationId": "library_repository_definitions_retrieve"
+      }
+    },
+    {
+      "key": "GET /api/library/repositories/definitions/{}/front/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/definitions/{id}/front/",
+        "operationId": "library_repository_definitions_front"
+      }
+    },
+    {
+      "key": "GET /api/library/repositories/definitions/{}/rear/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/definitions/{id}/rear/",
+        "operationId": "library_repository_definitions_rear"
       }
     },
     {
@@ -9387,6 +9451,15 @@
       }
     },
     {
+      "key": "HEAD /api/dcim/site-map/",
+      "classification": "local-only",
+      "dispatch": "transaction",
+      "infralynx": {
+        "path": "/api/dcim/site-map/",
+        "operationId": "dcim_site_map_retrieve_head"
+      }
+    },
+    {
       "key": "HEAD /api/dcim/sites/",
       "classification": "local-only",
       "dispatch": "transaction",
@@ -9906,6 +9979,60 @@
       "infralynx": {
         "path": "/api/library/",
         "operationId": "library_list_head"
+      }
+    },
+    {
+      "key": "HEAD /api/library/repositories/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/",
+        "operationId": "library_repositories_list_head"
+      }
+    },
+    {
+      "key": "HEAD /api/library/repositories/archive/",
+      "classification": "local-only",
+      "dispatch": "transaction",
+      "infralynx": {
+        "path": "/api/library/repositories/archive/",
+        "operationId": "library_repositories_archive_head"
+      }
+    },
+    {
+      "key": "HEAD /api/library/repositories/definitions/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/definitions/",
+        "operationId": "library_repository_definitions_list_head"
+      }
+    },
+    {
+      "key": "HEAD /api/library/repositories/definitions/{}/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/definitions/{id}/",
+        "operationId": "library_repository_definitions_retrieve_head"
+      }
+    },
+    {
+      "key": "HEAD /api/library/repositories/definitions/{}/front/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/definitions/{id}/front/",
+        "operationId": "library_repository_definitions_front_head"
+      }
+    },
+    {
+      "key": "HEAD /api/library/repositories/definitions/{}/rear/",
+      "classification": "local-only",
+      "dispatch": "query",
+      "infralynx": {
+        "path": "/api/library/repositories/definitions/{id}/rear/",
+        "operationId": "library_repository_definitions_rear_head"
       }
     },
     {
@@ -11841,6 +11968,15 @@
       "infralynx": {
         "path": "/api/dcim/site-groups/{id}/",
         "operationId": "dcim_site_groups_detail_options"
+      }
+    },
+    {
+      "key": "OPTIONS /api/dcim/site-map/",
+      "classification": "local-only",
+      "dispatch": "returned",
+      "infralynx": {
+        "path": "/api/dcim/site-map/",
+        "operationId": "dcim_site_map_options"
       }
     },
     {
@@ -18446,6 +18582,15 @@
       "requestMediaAbsentFromLocalSchema": [
         "multipart/form-data"
       ]
+    },
+    {
+      "key": "POST /api/library/repositories/",
+      "classification": "local-only",
+      "dispatch": "repositoryRejected",
+      "infralynx": {
+        "path": "/api/library/repositories/",
+        "operationId": "library_repositories_sync"
+      }
     },
     {
       "key": "POST /api/plugins/branching/branches/",

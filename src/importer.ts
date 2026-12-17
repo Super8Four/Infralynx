@@ -207,9 +207,9 @@ export function exportDefinition(inv: Inventory, row: Row) {
           });
         }
         const fields = exportFields(inv, t);
+        // The library bay schemas omit the inventory's default enabled flag.
         if (
-          owner === "module_type" &&
-          group === "module-bays" &&
+          (group === "module-bays" || group === "device-bays") &&
           fields.enabled === true
         )
           delete fields.enabled;

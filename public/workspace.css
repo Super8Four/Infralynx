@@ -31,8 +31,8 @@
 }
 .map-key i {width:11px;height:11px;border-radius:3px;min-height:11px}
 .ip-cell.assigned {background:#b82248;color:#fff;border-color:#ed5a7b}
-.ip-cell.reserved {color:#c6f9ff;background:#125465;border-color:#3aa4b8}
-.ip-cell.mixed {background:repeating-linear-gradient(135deg,#4f426b 0 5px,#775487 5px 10px);border-color:#cba1df}
+.ip-cell.reserved {color:#ddebff;background:#224e7c;border-color:#6da9df}
+.ip-cell.mixed {background:repeating-linear-gradient(135deg,#39485b 0 5px,#72354c 5px 10px);border-color:#b7c3d3}
 #ip-grid .ip-cell:is(:hover,:focus-visible){outline:2px solid #eee;outline-offset:1px;color:white;filter:brightness(1.15);text-decoration:none}
 #ip-inspector {margin-top:14px;min-height:36px;line-height:1.55}
 #ip-inspector a {margin-left:9px}

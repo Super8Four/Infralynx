@@ -1,9 +1,12 @@
+import { deviceRepos } from "./device-repos.js";
 import { navigationIcon } from "./icons.js";
 import type { Resource, User } from "./types.js";
 // Browser layout and navigation adapted from upstream templates/base/layout.html.
 import { menus } from "./meta.js";
 import {
   $,
+  getPref,
+  setPref,
   h,
   icon,
   mount,
@@ -40,6 +43,29 @@ function login(prefs: Preferences) {
   );
   const form = $<HTMLFormElement>("#app form");
   loginBanner(prefs.BANNER_LOGIN);
+  const password = $<HTMLInputElement>("#id_password");
+  const reveal = $<HTMLButtonElement>("#reveal-password");
+  function setVisible(visible: boolean) {
+    password.type = visible ? "text" : "password";
+    reveal.setAttribute(
+      "aria-label",
+      visible ? "Hide password" : "Show password",
+    );
+    reveal.setAttribute("aria-pressed", String(visible));
+  }
+  reveal.onclick = () => setVisible(password.type === "password");
+  const motion = $<HTMLButtonElement>("#sky-motion");
+  function setPaused(paused: boolean) {
+    $(".sign-in").classList.toggle("sky-paused", paused);
+    motion.title = paused ? "Play animation" : "Pause animation";
+    motion.setAttribute("aria-label", motion.title);
+  }
+  setPaused(getPref("infralynx:pause-sky", false));
+  motion.onclick = () => {
+    const paused = !$(".sign-in").classList.contains("sky-paused");
+    setPaused(paused);
+    setPref("infralynx:pause-sky", paused);
+  };
   const options = document.createElement("div");
   if (prefs.AUTH_MODE === "ad") {
     mount(
@@ -56,7 +82,8 @@ function login(prefs: Preferences) {
     form.prepend(options);
     const provider = $<HTMLSelectElement>("#login-provider");
     provider.onchange = () => {
-      $<HTMLInputElement>("#id_password").value = "";
+      setVisible(false);
+      password.value = "";
       $("#id_username").focus();
     };
     provider.focus();
@@ -75,6 +102,7 @@ function login(prefs: Preferences) {
   } else $("#id_username").focus();
   form.onsubmit = (event) => {
     event.preventDefault();
+    setVisible(false);
     return submit(form, async () => {
       const provider =
         form.querySelector<HTMLSelectElement>("#login-provider")?.value ??
@@ -269,6 +297,7 @@ function layout(catalog: Resource[], user: User, current?: Resource) {
           </li><li class="list-inline-item">
             <a id="readme-link" href="/readme/" class="link-secondary" aria-label="README" title="README">${icon("book-open-variant")}</a>
           </li></ul>
+          <div class="maker"><span>Infralynx by</span><img src="/static/n8e3t4.png" alt="N8E3T4" width="90" height="24"></div>
           <ul class="list-inline list-inline-dots fs-5 mb-0" id="footer-stamp">
             <li class="list-inline-item"><time id="footer-time"></time></li>
             <li class="list-inline-item">${location.hostname}</li>
@@ -441,6 +470,8 @@ export async function start() {
         "",
         settingsHref(section) + location.search + location.hash,
       );
+    if (section.id === "device-library")
+      return deviceRepos(inventoryUser.write, prefs);
     if (section.id === "registries") return registries(inventoryUser.write);
     return settings(section, configure);
   }

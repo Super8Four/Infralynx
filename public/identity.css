@@ -1,0 +1,491 @@
+/* The sign-in scene is a self-hosted illustration. The form remains readable
+   while the art loads, at high zoom and when the device disables animation. */
+.sign-in {
+  --sign-accent: #ee3856;
+  color-scheme: dark;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #071521;
+  color: #f5f8ff;
+}
+.ridge,
+.sky,
+.ridge-landscape,
+.ridge::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ridge {
+  z-index: -1;
+  overflow: hidden;
+}
+.ridge-landscape {
+  object-fit: cover;
+  object-position: 82% 48%;
+}
+.ridge::after {
+  content: "";
+  background:
+    linear-gradient(90deg, #061421d9, #091827a6 32%, transparent 65%),
+    linear-gradient(0deg, #05111cb0, transparent 24%);
+}
+.signin-rail {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-left: clamp(32px, 9vw, 194px);
+  width: min(405px, 42vw);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: clamp(32px, 5vh, 78px);
+  padding: clamp(30px, 6vh, 84px) 0 clamp(24px, 4.8vh, 60px);
+}
+#app .sign-in .lynx-brand {
+  font-size: 2.05rem;
+  color: #fff;
+}
+.signin-fields {
+  width: 100%;
+  animation: arrive 0.55s cubic-bezier(0.18, 0.8, 0.25, 1);
+}
+.signin-fields h1 {
+  font-size: clamp(2.4rem, 3.55vw, 3.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.047em;
+  font-weight: 720;
+  margin: 0 0 12px;
+  color: white;
+}
+.signin-fields h1 span {
+  color: var(--sign-accent);
+}
+.signin-intro {
+  color: #c0cfdf;
+  font-size: 1.03rem;
+  margin-bottom: 32px;
+}
+#app .sign-in .form-label {
+  color: #f2f6fa;
+  font-size: 0.9rem;
+  font-weight: 550;
+  margin-bottom: 8px;
+}
+.sign-in svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+.signin-input {
+  position: relative;
+  margin-bottom: 22px;
+  display: flex;
+  align-items: center;
+}
+.signin-input > svg {
+  position: absolute;
+  left: 17px;
+  color: #b6c8da;
+  z-index: 2;
+  pointer-events: none;
+}
+#app .sign-in :is(.form-control, .form-select) {
+  height: 54px;
+  color: white;
+  background-color: #192d40e8;
+  border: 1px solid #65809a;
+  font-size: 1rem;
+  border-radius: 11px;
+}
+#app .sign-in .form-control {
+  padding: 10px 50px 10px 50px;
+}
+#app .sign-in .form-control::placeholder {
+  color: #adc0d2;
+  opacity: 1;
+}
+#app .sign-in :is(.form-control, .form-select):focus {
+  border-color: #82baf2;
+  box-shadow: 0 0 0 3px #538aca40;
+  background-color: #1b344c;
+}
+.sign-in .form-text,
+.sign-in .text-secondary {
+  color: #c1d3e4 !important;
+}
+.sign-in :is(#reveal-password, #sky-motion) {
+  border: 0;
+  background: transparent;
+  color: #c2d5e9;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+}
+#reveal-password {
+  position: absolute;
+  right: 5px;
+}
+.sign-in :is(#reveal-password, #sky-motion):hover {
+  background: #5879a547;
+  color: white;
+}
+#reveal-password[aria-pressed="false"] .eye-slash,
+.sky-paused .pause,
+.sign-in:not(.sky-paused) .play {
+  display: none;
+}
+#app .sign-in .signin-submit {
+  border: 1px solid #e23b5e;
+  background: #bc193a;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  height: 54px;
+  border-radius: 11px;
+  margin-top: 32px;
+  font-size: 1rem;
+  font-weight: 650;
+  box-shadow: 0 8px 30px #910e282a;
+  transition:
+    background-color 0.2s,
+    box-shadow 0.2s;
+}
+#app .sign-in .signin-submit:hover {
+  background: #a51735;
+  box-shadow: 0 8px 30px #bc193a4d;
+}
+.signin-submit svg {
+  transition: transform 0.22s;
+}
+.signin-submit:hover svg {
+  transform: translateX(4px);
+}
+.sign-in .alert {
+  color: #ebf6ff;
+  background-color: #1a344c;
+  border: 1px solid #6d92b8;
+  overflow-wrap: anywhere;
+}
+.sign-in .alert-danger {
+  background: #501a2b;
+  border-color: #ec6581;
+}
+.sign-in button:focus-visible {
+  outline: 3px solid #a9d3ff;
+  outline-offset: 3px;
+}
+.sign-in #sky-motion {
+  position: absolute;
+  bottom: 30px;
+  right: 32px;
+  border-radius: 50%;
+  border: 1px solid #c7d5e064;
+  background: #0b1c2dbb;
+}
+#sky-motion svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2.4;
+}
+.sky {
+  animation: breathe 7s ease-in-out infinite alternate;
+}
+.sky i {
+  position: absolute;
+  left: 61%;
+  top: 12%;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #dcefff;
+  box-shadow: 0 0 7px 1px #a0cbff;
+  animation: twinkle 4s ease-in-out infinite alternate;
+}
+.sky i:nth-child(2) {
+  left: 79%;
+  top: 8%;
+  animation-delay: -3.3s;
+}
+.sky i:nth-child(3) {
+  left: 71%;
+  top: 21%;
+  animation-delay: -1.9s;
+}
+.sky i:nth-child(4) {
+  left: 58%;
+  top: 19%;
+  animation-delay: -4s;
+}
+.sky i:nth-child(5) {
+  left: 90%;
+  top: 14%;
+  animation-delay: -0.9s;
+}
+.sky i:nth-child(6) {
+  left: 68%;
+  top: 5%;
+  animation-delay: -2.4s;
+}
+.sky i:nth-child(n + 7) {
+  top: 85%;
+  left: 36%;
+  width: 4px;
+  height: 4px;
+  background: #ffbac3;
+  box-shadow: 0 0 9px #ff4e66;
+  animation: drift 12s linear infinite;
+}
+.sky i:nth-child(8) {
+  left: 55%;
+  top: 92%;
+  animation-delay: -7s;
+}
+.sky i:nth-child(9) {
+  left: 78%;
+  top: 96%;
+  animation-delay: -2s;
+}
+.sky i:nth-child(10) {
+  left: 41%;
+  top: 96%;
+  animation-delay: -9s;
+}
+.sky i:nth-child(11) {
+  left: 93%;
+  top: 80%;
+  animation-delay: -4s;
+}
+.sky i:nth-child(12) {
+  left: 64%;
+  top: 81%;
+  animation-delay: -5s;
+}
+.sky-paused :is(.sky, .sky i) {
+  animation-play-state: paused;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.5;
+    transform: translateY(12px);
+  }
+}
+@keyframes breathe {
+  from {
+    opacity: 0.6;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes twinkle {
+  from {
+    opacity: 0.14;
+    transform: scale(0.64);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+@keyframes drift {
+  0% {
+    opacity: 0;
+  }
+  22% {
+    opacity: 0.76;
+  }
+  70% {
+    opacity: 0.32;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(42px, -150px);
+  }
+}
+.maker {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--lynx-muted);
+  white-space: nowrap;
+}
+.maker img {
+  object-fit: contain;
+  border-radius: 3px;
+}
+.sign-in .maker {
+  color: #b3c5d7;
+}
+#app footer.footer .container-fluid {
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+@media (max-width: 1000px) {
+  .signin-rail {
+    margin-left: 6vw;
+    width: min(390px, 46vw);
+  }
+  .ridge::after {
+    background: linear-gradient(
+      90deg,
+      #061421f5 0%,
+      #071625d4 42%,
+      #06132322 73%
+    );
+  }
+}
+@media (max-width: 740px) {
+  .sign-in {
+    background: #071521;
+  }
+  .ridge {
+    height: clamp(265px, 42svh, 370px);
+  }
+  .ridge-landscape {
+    object-position: 96% 47%;
+  }
+  .ridge::after {
+    background:
+      linear-gradient(0deg, #071521 0%, #071521bc 16%, transparent 50%),
+      linear-gradient(90deg, #071521a8, transparent 82%);
+  }
+  .signin-rail {
+    margin: 0 auto;
+    max-width: 420px;
+    width: 88%;
+    padding: 22px 0 24px;
+    gap: 30px;
+  }
+  #app .sign-in .lynx-brand {
+    font-size: 1.46rem;
+    margin-bottom: clamp(100px, calc(42svh - 160px), 208px);
+    filter: drop-shadow(1px 1px 5px #05121e);
+  }
+  .signin-fields h1 {
+    font-size: clamp(2rem, 8.6vw, 2.5rem);
+  }
+  .signin-intro {
+    margin-bottom: 24px;
+    font-size: 0.96rem;
+  }
+  .signin-input {
+    margin-bottom: 16px;
+  }
+  #app .sign-in .signin-submit {
+    margin-top: 24px;
+  }
+  .sign-in #sky-motion {
+    right: 6%;
+    bottom: 17px;
+  }
+  #app #footer-stamp {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.75rem !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sign-in * {
+    animation: none !important;
+    transition: none !important;
+  }
+  .sign-in :is(#sky-motion, .sky) {
+    display: none !important;
+  }
+}
+/* The active navigation stripe is a pseudo-element supplied by Tabler. */
+#app .navbar-vertical .nav-item.active::after {
+  border-color: #fa4669 !important;
+  box-shadow: none;
+}
+#app #sidebar-menu .nav-item.active::after {
+  display: none;
+}
+#app
+  :is(
+    .text-success,
+    .text-green,
+    .text-teal,
+    .text-cyan,
+    .text-info,
+    .text-primary
+  ) {
+  color: var(--lynx-link) !important;
+}
+#app
+  :is(
+    .text-bg-green,
+    .text-bg-success,
+    .text-bg-cyan,
+    .text-bg-teal,
+    .text-bg-info,
+    .bg-success,
+    .bg-green,
+    .bg-cyan,
+    .bg-teal,
+    .bg-info
+  ) {
+  color: #fff !important;
+  background-color: #285982 !important;
+}
+#app
+  :is(
+    .text-bg-orange,
+    .text-bg-red,
+    .text-bg-danger,
+    .text-bg-warning,
+    .bg-danger,
+    .bg-warning
+  ) {
+  background-color: #a71d3b !important;
+  color: #fff !important;
+}
+#app :is(.alert-success, .alert-info) {
+  --tblr-alert-color: var(--lynx-link);
+  --tblr-alert-border-color: #648cb1;
+  border-color: #648cb1;
+}
+#app .alert-success {
+  background: var(--lynx-surface);
+  color: var(--lynx-ink);
+}
+#app :is(.btn-green, .btn-success, .btn-teal) {
+  color: white !important;
+  background: #28547d;
+  border-color: #598bbb;
+}
+#app :is(.btn-danger, .btn-warning) {
+  background: #ae1939;
+  color: white !important;
+  border-color: #db4665;
+}
+#app .pagination .active .page-link {
+  background: var(--crimson);
+  border-color: var(--crimson);
+  color: #fff;
+}
+#app .form-check-input:checked {
+  background-color: var(--crimson);
+  border-color: var(--crimson);
+}
+#app :is(.nav-link.active, .dropdown-item.active) {
+  --tblr-primary: var(--crimson);
+}

@@ -1,6 +1,17 @@
 # Infralynx test report
 
-**PARTIALLY CONVERTED** | v0.1.0-alpha.7 · 2026-12-15
+**PARTIALLY CONVERTED**
+
+## v0.1.0-alpha.8 | 2026-12-16
+
+All 277 offline tests passed on Windows and on ARM64 Linux. K3s reported a successful rollout, 14 successful service tests, HTTP 200 readiness, and one ready application pod with no restarts at verification. The browser verifier passed [54 desktop and mobile checks](docs/evidence/alpha-8-arm64/summary.txt). The [sign-in screen](docs/evidence/alpha-8-arm64/desktop-dark-login-target.png), [site map](docs/evidence/alpha-8-arm64/desktop-dark-site-map-target.png), [branch graph](docs/evidence/alpha-8-arm64/desktop-dark-branches-target.png) and [library preview](docs/evidence/alpha-8-arm64/desktop-dark-device-library-preview-target.png) are included for review.
+
+- The demo contains 3 sites, 6 racks, 18 devices, 3 clusters and 6 VMs. Topology seeding created 16 new records and replay created zero. The map reported two racks, six devices and one cluster per site.
+- All 17,758 device YAML entries passed isolated strict export and reimport checks with 189,626 components. The demo imported the full pinned catalog and all 3,131 elevation images into separate PostgreSQL tables. 2,903 image files matched definitions. The 228 remaining files were retained without an association. The live test used a local Git archive. GitHub network sync and restoration of a full archive still need a separate end-to-end test.
+- An isolated test branch previewed and imported a repository type. Its front image returned HTTP 200 with a PNG payload. A tag was assigned and the main inventory remained unchanged. The temporary branch was deleted.
+- [Paired REST comparison](docs/evidence/alpha-8-arm64/api.json) matched 12 of 18 responses, including 7 exact matches. The six differences are the additional DCIM site-map endpoint, runtime metadata, account timestamps and three lists with different data (sites, device types, prefixes). Both temporary records were cleaned up. The comparison intentionally returns failure on differences. The [dispatcher report](docs/inventory/api-coverage.json) recognizes 1,015 of 1,256 upstream operations. Full parity is incomplete.
+
+## Earlier release | v0.1.0-alpha.7
 
 ## Release verification
 

@@ -16,6 +16,11 @@ export function render(): string {
     <link rel="stylesheet" href="/static/ui.css">
     <link rel="stylesheet" href="/static/palette.css">
     <link rel="stylesheet" href="/static/workspace.css">
+    <link rel="stylesheet" href="/static/identity.css">
+    <link rel="stylesheet" href="/static/sites.css">
+    <link rel="stylesheet" href="/static/device-repos.css">
+    <link rel="stylesheet" href="/static/tag-picker.css">
+    <link rel="stylesheet" href="/static/branch-history.css">
     <link rel="icon" type="image/svg+xml" href="/static/lynx.svg">
     <link rel="apple-touch-icon" href="/static/lynx.svg">
     <script type="module" src="/static/app.js"></script>
@@ -28,31 +33,35 @@ export function render(): string {
       </div>
     </div>
     <template id="login">
-      <main class="page page-center">
-        <div class="container container-tight py-4">
-          <div class="text-center mb-4">
-            <div class="lynx-brand"><img src="/static/lynx.svg" alt="" height="92" width="92"><img class="lynx-signature" src="/static/wordmark.svg" alt=""><span class="visually-hidden">Infralynx</span></div>
-          </div>
-          <div id="errors"></div>
-          <div class="card card-md">
-            <div class="card-body">
-              <h2 class="text-center mb-4">Log In</h2>
-              <form action="/login/" method="post">
-                <div class="form-group mb-3">
-                  <label for="id_username" class="form-label">Username</label>
-                  <input type="text" name="username" autofocus autocomplete="username" required id="id_username" class="form-control">
-                </div>
-                <div class="form-group">
-                  <label for="id_password" class="form-label">Password</label>
-                  <input type="password" name="password" autocomplete="current-password" required id="id_password" class="form-control">
-                </div>
-                <div class="form-footer">
-                  <button type="submit" class="btn btn-primary w-100">Sign In</button>
-                </div>
-              </form>
-            </div>
-          </div>
+      <main class="sign-in" aria-labelledby="signin-heading">
+        <div class="ridge" aria-hidden="true">
+          <img class="ridge-landscape" src="/static/ridgeline.png" alt="" fetchpriority="high" width="1672" height="941">
+          <div class="sky"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
+        <div class="signin-rail">
+          <header class="lynx-brand"><img src="/static/lynx.svg" alt="" height="76" width="76"><img class="lynx-signature" src="/static/wordmark.svg" alt="Infralynx"></header>
+          <section class="signin-fields">
+            <h1 id="signin-heading">Welcome back<span aria-hidden="true">.</span></h1>
+            <p class="signin-intro">Sign in to your Infralynx workspace.</p>
+            <div id="errors" aria-live="polite"></div>
+            <form action="/login/" method="post">
+              <label for="id_username" class="form-label">Username</label>
+              <div class="signin-input">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7" r="4"/><path d="M4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg>
+                <input type="text" name="username" autofocus autocomplete="username" autocapitalize="none" spellcheck="false" required id="id_username" class="form-control" placeholder="Enter username">
+              </div>
+              <label for="id_password" class="form-label">Password</label>
+              <div class="signin-input">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
+                <input type="password" name="password" autocomplete="current-password" required id="id_password" class="form-control" placeholder="Enter password">
+                <button id="reveal-password" type="button" aria-label="Show password" aria-controls="id_password" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12Q12-3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M3 3 21 21"/></svg></button>
+              </div>
+              <button type="submit" class="btn btn-primary signin-submit w-100">Sign In<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+            </form>
+          </section>
+          <footer class="maker"><span>Infralynx by</span><img src="/static/n8e3t4.png" alt="N8E3T4" width="104" height="28"></footer>
+        </div>
+        <button type="button" id="sky-motion" aria-label="Pause animation" title="Pause animation"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14m8-14v14"/><path class="play" d="m7 5 11 7-11 7Z"/></svg></button>
       </main>
     </template>
   </body>

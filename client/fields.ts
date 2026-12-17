@@ -1,5 +1,6 @@
 import type { Control, Data, Field, ListResult, Resource } from "./types.js";
 import { api, display, h, icon, mount, request, title } from "./common.js";
+import { bindTagPicker, tagField } from "./tag-picker.js";
 
 export function slugify(text: string, maxLength = 50) {
   return text
@@ -101,6 +102,13 @@ export function fieldRow(
     : filter
       ? null
       : defaultFor(key, field, resource);
+  if (
+    !filter &&
+    key === "tags" &&
+    field.type === "array" &&
+    field.relation === "extras/tags"
+  )
+    return tagField(resource, value);
   if (field.type === "boolean" && !field.nullable && !filter) {
     return h`<div class="row mb-3"><div class="col offset-sm-3"><div class="form-check mb-0">
       <input class="form-check-input" type="checkbox" name="${key}" id="id_${key}" ${value ? h`checked` : ""}>
@@ -113,6 +121,7 @@ export function fieldRow(
   </div>`;
 }
 export function bindFields() {
+  bindTagPicker();
   const source =
     document.querySelector<HTMLInputElement>("#id_name") ??
     document.querySelector<HTMLInputElement>("#id_model");

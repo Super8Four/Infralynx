@@ -1,5 +1,9 @@
 # Verification history
 
+## v0.1.0-alpha.8
+
+277 tests on both Windows and ARM64, 14 live checks and [54 browser checks](docs/evidence/alpha-8-arm64/summary.txt) passed. Of 18 paired API comparisons, 12 matched. See [the report](TEST_REPORT.md) for discrepancies, image verification and deployment limits.
+
 ## v0.1.0-alpha.7
 
 | Check | Result |

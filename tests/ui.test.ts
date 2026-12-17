@@ -263,6 +263,7 @@ test("navigation starts with Dashboard, Settings expands, and README opens insid
       "Banners",
       "Sign-in method",
       "Registries",
+      "Device library",
     ],
   );
   assert.equal(
@@ -275,6 +276,47 @@ test("navigation starts with Dashboard, Settings expands, and README opens insid
   await start();
   assert.ok(find(doc, 'a[href^="https://github.com/"]'));
   assert.equal(doc.querySelector("a[target]"), null);
+});
+test("site dashboard draws only located sites and keeps unplaced records accessible", async () => {
+  const summary = {
+    address: "",
+    region: "",
+    status: "active",
+    devices: 3,
+    racks: 1,
+    locations: 2,
+    prefixes: 1,
+    clusters: 1,
+  };
+  const doc = setup("/", ({ url }) =>
+    url === "/api/dcim/site-map/"
+      ? {
+          sites: [
+            { ...summary, id: 1, name: "No coordinates", point: null },
+            {
+              ...summary,
+              id: 2,
+              name: "Synthetic campus",
+              point: { latitude: 0, longitude: 0, precision: "coordinates" },
+            },
+          ],
+        }
+      : emptyPage,
+  );
+  await start();
+  assert.equal(doc.querySelectorAll("#site-map [data-site]").length, 1);
+  assert.ok(find(doc, '#site-map [data-site="2"]'));
+  assert.match(find(doc, ".site-top").textContent, /1 of 2 sites mapped/);
+  assert.equal(
+    find(doc, '#pin-detail a[href="/dcim/devices/?site_id=2"] b').textContent,
+    "3",
+  );
+  const selector = find<HTMLSelectElement>(doc, "#site-selector");
+  selector.value = "1";
+  selector.dispatchEvent(new dom.window.Event("change"));
+  assert.match(find(doc, "#pin-detail").textContent, /No verified location/);
+  assert.equal(doc.querySelector("#pin-detail .site-google"), null);
+  assert.ok(find(doc, '#pin-detail a[href="/dcim/sites/1/edit/"]'));
 });
 test("home counts come from the API, menu links cover each exposed collection, theme and dashboard controls persist", async () => {
   const doc = setup("/", () => ({ ...emptyPage, count: 31 }));
@@ -903,7 +945,15 @@ test("every catalog resource renders a list and labeled create controls", async 
     );
     assert.ok(controls.length, r.path);
     for (const control of controls) {
-      assert.equal(control.labels?.length, 1, r.path + "." + control.name);
+      if (control.type !== "hidden")
+        assert.equal(control.labels?.length, 1, r.path + "." + control.id);
+      if (!control.name) {
+        assert.ok(
+          ["tag-query", "tag-slug", "location-source"].includes(control.id),
+          control.id,
+        );
+        continue;
+      }
       assert.ok(!r.fields[control.name].readOnly, control.name);
     }
   }

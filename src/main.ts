@@ -318,6 +318,7 @@ app.all("/api/*", async (req, reply) => {
     const collection = url.pathname.split("/").slice(2, 4).join("/");
     if (
       url.pathname !== "/api/ipam/map/" &&
+      url.pathname !== "/api/dcim/site-map/" &&
       url.pathname !== "/api/search/" &&
       !resources.has(collection) &&
       !["dcim/connected-device", "dcim/cable-terminations"].includes(collection)

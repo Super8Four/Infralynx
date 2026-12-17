@@ -2,13 +2,13 @@
 
 Branching is built into the TypeScript application. It starts enabled. Open **Branches** in the sidebar. Use **Settings → Branching** to turn it off or change the maximum depth from 1 to 12. The default depth limit is 6. Only operators can use the feature. Disabling it preserves existing branches and prevents requests using an old selection from falling back to main.
 
-1. Create a named branch from main or choose a ready branch as its parent. The graph draws forks and merges in event order. Changes inherited from the parent are included in the child’s merge directly to main. The parent stays unchanged. Select it to work on its inventory in this tab. Confirm the banner before editing. Other tabs have their own selection.
+1. Create a named branch from main or choose a ready branch as its parent. The vertical graph shows recent changes first. Follow each lane from a branch label to its author and timestamp. Select a branch to inspect its changes. Changes inherited from the parent are included in the child’s merge directly to main. The parent stays unchanged. Select it to work on its inventory in this tab. Confirm the banner before editing. Other tabs have their own selection.
 2. Add, edit or remove inventory as usual. Search, availability, topology, device library import and export use the selected branch. The bundled library itself is shared and read-only. Settings, users and the main change log are global.
 3. Open **Branches** to inspect differences. **Sync** previews incoming changes from main. **Merge** previews which branch edits would apply to main. Review the preview before confirming. If a field changed incompatibly on both sides, resolve that field in the branch and preview again.
 4. After merging, **Revert** previews an inverse change against the current main inventory. A successful revert reopens the branch. Use **Return to main** to clear the selection.
 5. Delete only an unwanted branch. Deletion permanently discards its snapshots and the ability to revert its merge from this screen. Merged inventory stays in main.
 
-![Example branch history](evidence/alpha-7-arm64/desktop-dark-branches-target.png)
+![Example branch history](evidence/alpha-8-arm64/desktop-dark-branches-target.png)
 
 ## REST calls
 

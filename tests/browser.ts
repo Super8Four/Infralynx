@@ -104,21 +104,24 @@ try {
         await page.locator("aside .navbar-toggler").click();
       await page.locator("#dashboard-link").waitFor();
     }
+    let step = "";
     async function check(name: string, work: () => Promise<void>) {
+      step = name;
       try {
         await work();
         oneTab();
       } catch {
         failed++;
-        console.log("UX", layout, name, "FAILED");
+        console.log("UX", layout, name, "FAILED", step);
       }
     }
 
     async function inspect(screen: string) {
       oneTab();
+      step = "verify safe screenshot for " + screen;
       const credentials = await page
         .locator(
-          "#id_username, input[type=password], #AD_USERS, #OIDC_CLIENT_ID, #OIDC_SUBJECTS",
+          "#id_username, #id_password, input[type=password], #AD_USERS, #AD_URL, #OIDC_ISSUER, #OIDC_CLIENT_ID, #OIDC_SUBJECTS",
         )
         .evaluateAll((fields) =>
           fields.some(
@@ -183,6 +186,134 @@ try {
               ) / 100
             );
           });
+
+        // Inspect only painted CSS colors. Raster images, SVG artwork and
+        // operator-defined color samples are data rather than UI chrome.
+        const paletteIssues: string[] = [];
+        const seen = new Set<string>();
+        function green(value: string) {
+          for (const match of value.matchAll(
+            /(?:rgba?\(([^)]+)\)|color\(srgb ([^)]+)\))/g,
+          )) {
+            const [r, g, b, alpha = 1] = (match[1] ?? match[2])
+              .split(/[,\s/]+/)
+              .filter(Boolean)
+              .map((part, i) => Number(part) * (match[2] && i < 3 ? 255 : 1));
+            const high = Math.max(r, g, b),
+              low = Math.min(r, g, b),
+              spread = high - low;
+            if (alpha < 0.08 || spread < 14 || spread / high < 0.19) continue;
+            const hue =
+              60 *
+              (high === g
+                ? 2 + (b - r) / spread
+                : high === b
+                  ? 4 + (r - g) / spread
+                  : (g - b) / spread);
+            if (hue >= 75 && hue <= 188) return match[0];
+          }
+        }
+        function paints(
+          node: HTMLElement,
+          css: CSSStyleDeclaration,
+          pseudo = "",
+        ) {
+          if (
+            css.display === "none" ||
+            css.visibility !== "visible" ||
+            Number(css.opacity) === 0
+          )
+            return;
+          if (pseudo && ["none", "normal"].includes(css.content)) return;
+          const colors: [string, string][] = [
+            ["background", css.backgroundColor],
+            ["shadow", css.boxShadow],
+          ];
+          if (
+            pseudo ||
+            node.matches("input,textarea,select") ||
+            Array.from(node.childNodes).some(
+              (c) => c.nodeType === Node.TEXT_NODE && c.textContent?.trim(),
+            )
+          )
+            colors.push(["color", css.color]);
+          if (css.backgroundImage.includes("gradient("))
+            colors.push([
+              "gradient",
+              css.backgroundImage.replace(/url\([^)]*\)/g, ""),
+            ]);
+          if (parseFloat(css.outlineWidth) > 0)
+            colors.push(["outline", css.outlineColor]);
+          for (const edge of ["top", "right", "bottom", "left"]) {
+            if (
+              parseFloat(css.getPropertyValue("border-" + edge + "-width")) > 0
+            )
+              colors.push([
+                "border-" + edge,
+                css.getPropertyValue("border-" + edge + "-color"),
+              ]);
+          }
+          for (const [property, value] of colors) {
+            const color = green(value);
+            if (!color) continue;
+            const label = node.id
+              ? "#" + node.id
+              : node.localName +
+                [...node.classList]
+                  .slice(0, 3)
+                  .map((c) => "." + c)
+                  .join("");
+            const issue = label + pseudo + " " + property + " " + color;
+            if (!seen.has(issue)) paletteIssues.push(issue);
+            seen.add(issue);
+          }
+        }
+        for (const node of document.querySelectorAll("body *")) {
+          if (
+            !(node instanceof HTMLElement) ||
+            !node.offsetWidth ||
+            !node.offsetHeight ||
+            node.closest(
+              'svg,img,picture,video,canvas,.color-swatch,.swatch,[data-color-swatch],input[type="color"],.visually-hidden',
+            ) ||
+            !node.checkVisibility({
+              checkOpacity: true,
+              checkVisibilityCSS: true,
+            })
+          )
+            continue;
+          paints(node, getComputedStyle(node));
+          for (const pseudo of ["::before", "::after"])
+            paints(node, getComputedStyle(node, pseudo), pseudo);
+          if (paletteIssues.length >= 8) break;
+        }
+        const maker = document.querySelector<HTMLImageElement>(
+          '.maker img[alt="N8E3T4"]',
+        );
+        const version =
+          document.querySelector<HTMLMetaElement>(
+            'meta[name="application-version"]',
+          )?.content ?? "";
+        const signin = Boolean(document.querySelector(".sign-in"));
+        const versionValid =
+          /^\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?$/i.test(version) &&
+          (signin ||
+            document.querySelector("#app-version")?.textContent?.trim() ===
+              "Infralynx " + version);
+        // The repository name and upstream YAML are external catalog data.
+        const textNodes = document.createTreeWalker(
+          document.body,
+          NodeFilter.SHOW_TEXT,
+        );
+        let brandingText = "";
+        while (textNodes.nextNode()) {
+          if (
+            !textNodes.currentNode.parentElement?.closest(
+              "#repository-select,#repository-info,#repo-status,#repo-confirmation,#definition-results,#definition-detail",
+            )
+          )
+            brandingText += " " + textNodes.currentNode.textContent;
+        }
         const logos = [
           ...document.querySelectorAll<HTMLImageElement>(".lynx-brand img"),
         ];
@@ -193,6 +324,14 @@ try {
         return {
           theme: document.documentElement.dataset.bsTheme,
           overflow,
+          paletteIssues,
+          versionValid,
+          maker: Boolean(
+            maker?.complete &&
+            maker.naturalWidth > 0 &&
+            maker.getClientRects().length &&
+            maker.closest(".maker")?.textContent?.includes("Infralynx by"),
+          ),
           outside: overflow
             ? [...document.querySelectorAll<HTMLElement>("body *")]
                 .filter(
@@ -208,7 +347,7 @@ try {
             logos.every((i) => i.complete && i.naturalWidth > 0),
           brand:
             document.title.includes("Infralynx") &&
-            !/netbox|\bcommunity\b/i.test(document.body.textContent ?? ""),
+            !/netbox|\bcommunity\b/i.test(brandingText),
           contrast: Math.min(21, ...contrasts),
           controlEdges: edges.length ? Math.min(...edges) : null,
           sameTab: !document.querySelector('a[target]:not([target="_self"])'),
@@ -219,6 +358,9 @@ try {
         !errors &&
         !report.overflow &&
         report.logos &&
+        report.maker &&
+        report.versionValid &&
+        report.paletteIssues.length === 0 &&
         report.brand &&
         report.sameTab &&
         (report.controlEdges === null || report.controlEdges >= 3) &&
@@ -356,6 +498,256 @@ try {
         assert.equal(await provider.inputValue(), initial);
       }
     }
+
+    async function tagChecks() {
+      step = "fill a device type draft and select an existing tag";
+      const model = page.locator("#id_model");
+      const query = page.locator("#tag-query");
+      await model.fill("Synthetic test chassis");
+      await page.locator("#tag-search").click();
+      await page
+        .locator("#tag-status")
+        .filter({ hasText: /available/i })
+        .waitFor();
+      const add = page.locator("#tag-choices [data-tag-add]").first();
+      if (await add.count()) {
+        const id = await add.getAttribute("data-tag-add");
+        assert.ok(id && /^\d+$/.test(id));
+        await add.click();
+        const chip = page.locator(`[data-tag-remove="${id}"]`);
+        await chip.waitFor();
+        assert.equal(
+          await page.locator("#id_tags").inputValue(),
+          "[" + id + "]",
+        );
+        await chip.click();
+        assert.equal(await page.locator("#id_tags").inputValue(), "");
+      }
+      step = "review a missing tag and cancel without creating it";
+      await query.fill("Synthetic verifier tag 90217");
+      await page.locator("#tag-new").click();
+      await page.locator("#tag-confirm").waitFor();
+      assert.equal(
+        await page.locator("#tag-slug").inputValue(),
+        "synthetic-verifier-tag-90217",
+      );
+      await inspect("tag-review");
+      await page.locator("#tag-cancel").click();
+      assert.ok(await page.locator("#tag-review").isHidden());
+      assert.equal(await model.inputValue(), "Synthetic test chassis");
+      assert.equal(await page.locator("#id_tags").inputValue(), "");
+      console.log(
+        "UX",
+        layout,
+        "tag review, cancel and draft preservation passed",
+      );
+    }
+
+    async function siteChecks() {
+      step = "check three demo site pins and the mapped count";
+      const site = page.locator("#site-map");
+      const pins = site.locator(".map-pin[data-site]");
+      await pins.first().waitFor();
+      const number = await pins.count();
+      const selector = site.locator("#site-selector");
+      const total = await selector.locator("option").count();
+      assert.ok(number >= 3 && total >= number);
+      assert.ok(
+        (await site.locator(".site-top").innerText()).includes(
+          `${number} of ${total} sites mapped`,
+        ),
+      );
+      for (const name of ["Glass Harbor", "Juniper Ridge", "Amber Glen"])
+        assert.equal(
+          await site
+            .getByRole("button", { name: "Demo · " + name, exact: true })
+            .count(),
+          1,
+        );
+      const pin = site.getByRole("button", {
+        name: "Demo · Glass Harbor",
+        exact: true,
+      });
+      const id = await pin.getAttribute("data-site");
+      assert.ok(id && /^\d+$/.test(id));
+      step = "exercise map zoom, site selector and keyboard selection";
+      const land = site.locator(".atlas-land");
+      const width = await land.evaluate((e) => e.getBoundingClientRect().width);
+      await site.locator("#map-more").click();
+      assert.ok(
+        width > 0 &&
+          (await land.evaluate((e) => e.getBoundingClientRect().width)) > width,
+      );
+      await site.locator("#map-less").click();
+      const ridge = await site
+        .getByRole("button", { name: "Demo · Juniper Ridge", exact: true })
+        .getAttribute("data-site");
+      assert.ok(ridge);
+      await selector.selectOption(ridge);
+      assert.match(
+        await site.locator("#pin-detail h3").innerText(),
+        /Juniper Ridge/,
+      );
+      await site.locator("#map-fit").click();
+      await pin.press("Enter");
+      assert.equal(await pin.getAttribute("aria-pressed"), "true");
+      assert.equal(await selector.inputValue(), id);
+      step = "validate linked site counts and map destination";
+      const detail = site.locator("#pin-detail");
+      for (const key of ["devices", "racks", "locations"]) {
+        const count = detail.locator(
+          `.site-numbers a[href="/dcim/${key}/?site_id=${id}"] b`,
+        );
+        assert.ok(Number(await count.innerText()) > 0);
+      }
+      assert.match(
+        await detail.innerText(),
+        /[1-9]\d* prefixes · [1-9]\d* clusters/,
+      );
+      const mapHref = await detail
+        .locator("a.site-google")
+        .getAttribute("href");
+      assert.ok(mapHref);
+      const target = new URL(mapHref);
+      assert.equal(target.origin, "https://www.google.com");
+      assert.equal(target.searchParams.get("query"), "47.6062,-122.3321");
+      await inspect("site-map");
+      const path = `/dcim/sites/${id}/`;
+      step = "follow the selected site pin and open the editor";
+      await go(detail.locator("h3 a"), ".attr-table", path);
+      assert.match(
+        await page.locator("#page-content .page-title").innerText(),
+        /Glass Harbor/,
+      );
+      await inspect("site-detail");
+      await go(
+        page.locator(`#page-content a[href="${path}edit/"]`),
+        "#location-source",
+        path + "edit/",
+      );
+      step = "parse a synthetic map link without saving the site";
+      await page
+        .locator("#location-source")
+        .fill(
+          "https://www.google.com/maps/place/Synthetic/@0,0,5z/data=!3d45.1234567!4d-95.9876543",
+        );
+      await page.locator("#set-pin").click();
+      assert.equal(
+        await page.locator("#id_latitude").inputValue(),
+        "45.123457",
+      );
+      assert.equal(
+        await page.locator("#id_longitude").inputValue(),
+        "-95.987654",
+      );
+      assert.match(await page.locator("#pin-status").innerText(), /Pin set/);
+      await inspect("site-location");
+      console.log(
+        "UX",
+        layout,
+        "site map, counts, navigation and coordinate preview passed",
+      );
+    }
+
+    async function repositoryChecks() {
+      step = "open Settings > Device library and review sync options";
+      await openSettings("device-library", "#device-library");
+      const selected = page.locator("#repository-select");
+      await page.locator("#repo-status").waitFor();
+      assert.equal(await page.locator("#repo-revision").inputValue(), "HEAD");
+      await inspect("settings-device-library");
+      if (await page.locator("#repo-status progress").isVisible()) {
+        console.log(
+          "UX",
+          layout,
+          "repository sync in progress, optional definition preview skipped",
+        );
+        return;
+      }
+      if (!(await selected.inputValue())) {
+        assert.ok(await page.locator("#definition-search").isDisabled());
+        console.log(
+          "UX",
+          layout,
+          "repository catalog empty, optional definition preview skipped",
+        );
+        return;
+      }
+      step = "search the installed repository without syncing";
+      const backup = await page.locator("#repo-backup").getAttribute("href");
+      assert.ok(backup);
+      const archive = new URL(backup, page.url());
+      assert.equal(archive.origin, origin);
+      assert.equal(archive.pathname, "/api/library/repositories/archive/");
+      assert.equal(
+        archive.searchParams.get("name"),
+        await selected.inputValue(),
+      );
+      await page.locator("#definition-query").fill("");
+      await page.locator("#definition-search").click();
+      const choice = page
+        .locator("#definition-results [data-definition]")
+        .first();
+      await choice.waitFor();
+      assert.match(
+        await page.locator("#definition-count").innerText(),
+        /Showing [1-9]/,
+      );
+      const id = await choice.getAttribute("data-definition");
+      assert.ok(id && /^\d+$/.test(id));
+      await choice.click();
+      await page.locator("#definition-preview").waitFor();
+      assert.equal(await page.locator("#definition-import").count(), 0);
+      step = "check same-origin images and request a single device dry run";
+      await page.waitForFunction(() =>
+        [
+          ...document.querySelectorAll<HTMLImageElement>(
+            "#definition-detail img",
+          ),
+        ].every((i) => i.complete),
+      );
+      assert.ok(
+        await page
+          .locator("#definition-detail img")
+          .evaluateAll(
+            (imgs, key) =>
+              imgs.every(
+                (i) =>
+                  i instanceof HTMLImageElement &&
+                  i.naturalWidth > 0 &&
+                  ["front", "rear"].some(
+                    (side) =>
+                      i.src ===
+                      location.origin +
+                        "/api/library/repositories/definitions/" +
+                        key +
+                        "/" +
+                        side +
+                        "/",
+                  ),
+              ),
+            id,
+          ),
+      );
+      const response = page.waitForResponse(
+        (r) =>
+          r.url() === origin + "/api/dcim/device-types/import/" &&
+          r.request().method() === "POST",
+      );
+      await page.locator("#definition-preview").click();
+      const result = await response;
+      assert.ok(result.ok());
+      const preview = await result.json();
+      assert.equal(preview.dry_run, true);
+      assert.equal(preview.count, 1);
+      await page.locator("#definition-import").waitFor();
+      await inspect("device-library-preview");
+      console.log(
+        "UX",
+        layout,
+        "installed repository search and dry run passed",
+      );
+    }
     async function registryChecks() {
       await openSettings("registries", "#registry-list");
       const main = page.locator("#page-content");
@@ -454,11 +846,65 @@ try {
     try {
       await page.goto(origin + "/login/", { waitUntil: "networkidle" });
       await page.locator("#id_password").waitFor();
+
+      const reveal = page.locator("#reveal-password");
+      const credential = page.locator("#id_password");
+      assert.ok(
+        !(await credential.inputValue()),
+        "The sign-in form must start empty.",
+      );
+      await reveal.click();
+      assert.equal(await credential.getAttribute("type"), "text");
+      assert.equal(await reveal.getAttribute("aria-pressed"), "true");
+      await reveal.click();
+      assert.equal(await credential.getAttribute("type"), "password");
+      assert.equal(await reveal.getAttribute("aria-pressed"), "false");
+      assert.ok(
+        await page
+          .locator(".ridge-landscape")
+          .evaluate(
+            (e) =>
+              e instanceof HTMLImageElement && e.complete && e.naturalWidth > 0,
+          ),
+      );
       await inspect("login");
-      await page.locator("#id_username").fill("admin");
-      await page.locator("#id_password").fill(password);
-      await page.getByRole("button", { name: "Sign In", exact: true }).click();
-      await page.locator("#dashboard").waitFor();
+      await check("sign-in animation controls", async () => {
+        const motion = page.locator("#sky-motion");
+        assert.ok(await motion.isHidden());
+        await page.emulateMedia({ reducedMotion: "no-preference" });
+        try {
+          await motion.click();
+          assert.equal(
+            await motion.getAttribute("aria-label"),
+            "Play animation",
+          );
+          assert.equal(
+            await page
+              .locator(".sky i")
+              .first()
+              .evaluate((node) => getComputedStyle(node).animationPlayState),
+            "paused",
+          );
+          await motion.click();
+          assert.equal(
+            await motion.getAttribute("aria-label"),
+            "Pause animation",
+          );
+        } finally {
+          await page.emulateMedia({ reducedMotion: "reduce" });
+        }
+      });
+      try {
+        await page.locator("#id_username").fill("admin");
+        await credential.fill(password);
+        await page
+          .getByRole("button", { name: "Sign In", exact: true })
+          .click();
+        await page.locator("#dashboard").waitFor();
+      } catch {
+        throw Error("Test sign-in failed before reaching Dashboard.");
+      }
+      console.log("UX", layout, "password reveal and sign-in passed");
       for (const [screen, path, selector] of screens) {
         await check(screen, async () => {
           if (screen === "readme")
@@ -468,6 +914,7 @@ try {
           await page.locator(selector).first().waitFor();
           if (screen === "home") {
             await page.locator("#ip-grid a.assigned").first().waitFor();
+            await page.locator("#site-selector").waitFor();
             await page.waitForFunction(() =>
               [...document.querySelectorAll("#dashboard [data-path]")].every(
                 (node) => node.textContent !== "…",
@@ -475,9 +922,14 @@ try {
             );
           }
           await inspect(screen);
-          if (screen === "home") await mapChecks();
+          if (screen === "add-device-type") await tagChecks();
+          if (screen === "home") {
+            step = "validate address map drill-down";
+            await mapChecks();
+          }
           if (screen === "readme") {
             await openSidebar();
+            assert.ok(await page.locator("#app-version").isVisible());
             await go(page.locator("#dashboard-link"), "#ip-grid", "/");
             assert.equal(
               await page
@@ -486,6 +938,7 @@ try {
               "page",
             );
             console.log("UX", layout, "README and Dashboard opened in one tab");
+            await siteChecks();
           }
           if (screen === "explorer") {
             await page.locator("#skip-to-operation").press("Enter");
@@ -525,6 +978,7 @@ try {
       for (const [id, control, count] of sections)
         await check("settings-" + id, () => settingsChecks(id, control, count));
       await check("registries", registryChecks);
+      await check("device library", repositoryChecks);
       await check("branches", graphChecks);
       await check("same-tab navigation", async () => {
         oneTab();

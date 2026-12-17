@@ -236,7 +236,7 @@ test("legacy settings route opens Display and reset discards unsaved changes", a
     [...document.querySelectorAll("#settings-menu a")].map((link) =>
       link.getAttribute("href"),
     ),
-    [...Object.keys(sections), "registries"].map(
+    [...Object.keys(sections), "registries", "device-library"].map(
       (page) => `/admin/settings/${page}/`,
     ),
   );

@@ -133,3 +133,7 @@ The authoritative target dependency graph is [pnpm-lock.yaml](pnpm-lock.yaml). U
 ## Attribution
 
 NetBox is Apache-2.0 with a DigitalOcean notice. Preserve LICENSE and NOTICE, original notices and modification history. The device type library declares CC0 1.0 in LICENSE.txt, copied to licenses/devicetype-library-CC0.txt. Third-party fonts, icons and styles have their own notices. Check all actual redistributions, trademarks, native dependencies and optional plugin rights before release.
+
+## Alpha.8 additions
+
+The tar-stream package and Node zlib stream device-library imports and archive exports. The generated map uses Natural Earth public-domain data. See [map inputs](docs/SITE_MAP.md).

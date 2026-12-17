@@ -1,3 +1,4 @@
+import { siteMap } from "./site-map.js";
 import { addressMap } from "./ip-map.js";
 import { screen, notify } from "./common.js";
 import type { Preferences } from "./settings.js";
@@ -20,6 +21,7 @@ import {
 // never object names or returned API data, are stored for browser bookmarks.
 const groups: Record<string, string[]> = {
   "Address space": [],
+  "Site map": [],
   Bookmarks: [],
   Organization: ["dcim/sites", "tenancy/tenants", "tenancy/contacts"],
 
@@ -139,9 +141,11 @@ export async function dashboard(
       heading,
       h`<div id="dashboard" class="overview-grid">
         ${headings.map((name) =>
-          name === "Address space"
-            ? h`<article id="address-space" class="card">${unlocked ? h`<label class="p-2"><input type="checkbox" class="form-check-input" aria-label="Display address space" name="widget" value="${name}" ${visible.has(name) ? h`checked` : ""}> Show address space</label>` : ""}<div id="map-root"><div class="p-3" role="status">Loading address space…</div></div></article>`
-            : h`<article class="card infra-widget">
+          name === "Site map"
+            ? h`<article class="card" id="site-widget">${unlocked ? h`<label class="p-2"><input type="checkbox" class="form-check-input" aria-label="Display site map" name="widget" value="${name}" ${visible.has(name) ? h`checked` : ""}> Show site map</label>` : ""}<div id="site-map" role="region" aria-label="Site map">Loading site map…</div></article>`
+            : name === "Address space"
+              ? h`<article id="address-space" class="card">${unlocked ? h`<label class="p-2"><input type="checkbox" class="form-check-input" aria-label="Display address space" name="widget" value="${name}" ${visible.has(name) ? h`checked` : ""}> Show address space</label>` : ""}<div id="map-root"><div class="p-3" role="status">Loading address space…</div></div></article>`
+              : h`<article class="card infra-widget">
           <div class="card-header px-3 py-2">
             ${unlocked ? h`<input type="checkbox" class="form-check-input me-2" aria-label="Display ${name}" name="widget" value="${name}" ${visible.has(name) ? h`checked` : ""}>` : ""}
             <h2 class="card-title fs-4 fw-bold">${name}</h2>
@@ -162,6 +166,8 @@ export async function dashboard(
       },
     );
     const map = document.querySelector<HTMLElement>("#map-root");
+    const atlas = document.querySelector<HTMLElement>("#site-map");
+    const places = atlas ? siteMap(atlas, user.write) : Promise.resolve();
     const loaded = map ? addressMap(map) : Promise.resolve();
     async function persist(next: string[], name: string) {
       if (saving || !next.length || !name.trim()) {
@@ -239,7 +245,7 @@ export async function dashboard(
         }
       }
     }
-    await Promise.all([loaded, ...Array.from({ length: 4 }, fill)]);
+    await Promise.all([loaded, places, ...Array.from({ length: 4 }, fill)]);
   }
   await draw();
 }

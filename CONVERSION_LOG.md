@@ -8,3 +8,7 @@
 ## 2026-12-15 - v0.1.0-alpha.7
 
 Added a registry bootstrap transaction, custom registry management and address and ASN suggestions. Integrated the dashboard, branches, authentication settings, hardware catalog, and release documentation into the standalone TypeScript application. See [release notes](releases/v0.1.0-alpha.7.md) and [test evidence](TEST_REPORT.md).
+
+## 2026-12-16 - v0.1.0-alpha.8
+
+Published scope includes dashboard geography, inline tags, dependency validation, revised branch history, themed sign-in and device library exchange. The live catalog is stored independently of the active inventory. See [release details](releases/v0.1.0-alpha.8.md).

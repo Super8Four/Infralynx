@@ -401,7 +401,7 @@ export function validate(
   for (const [key, field] of Object.entries(r.fields)) {
     if (field.readOnly) continue;
     if (!Object.hasOwn(input, key)) {
-      if (field.required && !partial) {
+      if (field.required && (!partial || !previous)) {
         errors[key] = ["This field is required."];
         continue;
       }

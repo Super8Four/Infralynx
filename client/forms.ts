@@ -1,3 +1,4 @@
+import { locationField, bindLocation } from "./site-map.js";
 import type { Control, Data, LibraryImport, Resource, Row } from "./types.js";
 import {
   $,
@@ -51,6 +52,7 @@ export async function edit(resource: Resource, id?: string) {
     h`<form class="object-edit mt-4" id="edit-form">
     <div class="field-group mb-5"><div class="row"><h2 class="col-sm-9 offset-sm-3">${label}</h2></div>
       ${picker?.presets}
+      ${resource.path === "dcim/sites" ? locationField() : ""}
       ${fields.map(([key, field]) => (key === "rir" && picker?.field ? picker.field : fieldRow(resource, key, field, row)))}
     </div>
     <div id="edit-actions" class="border-top pt-3 pb-2 d-print-none">
@@ -68,6 +70,7 @@ export async function edit(resource: Resource, id?: string) {
   bindFields();
   const form = $<HTMLFormElement>("#edit-form");
   picker?.bind?.(form);
+  if (resource.path === "dcim/sites") bindLocation(form);
   const initial = new Map<string, string | boolean>();
   const raw = (control: Control) =>
     "checked" in control && control.type === "checkbox"

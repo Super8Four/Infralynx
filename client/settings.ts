@@ -18,9 +18,13 @@ export const settingsPages = [
   { id: "banners", label: "Banners" },
   { id: "sign-in-method", label: "Sign-in method" },
   { id: "registries", label: "Registries" },
+  { id: "device-library", label: "Device library" },
 ] as const;
 type SettingsPage = (typeof settingsPages)[number];
-type SettingsFormPage = Exclude<SettingsPage, { id: "registries" }>;
+type SettingsFormPage = Exclude<
+  SettingsPage,
+  { id: "registries" | "device-library" }
+>;
 export function settingsHref(page: SettingsPage) {
   return settingsPath + page.id + "/";
 }

@@ -142,6 +142,7 @@ const libraryId = sha256(
 ).slice(0, 32);
 const librarySearch =
   "/api/library/?kind=device-types&q=PDUMVR30HVNETLX&limit=25";
+const repositories = "/api/library/repositories/";
 const outcomes = {
   transaction:
     "The API dispatcher requested an inventory transaction. Execution stopped before a connection.",
@@ -151,6 +152,8 @@ const outcomes = {
     "The dispatcher returned an in-memory result. No response payload is retained.",
   library:
     "The dispatcher resolved the bundled Eaton definition by search or stable ID. No YAML is retained.",
+  repositoryRejected:
+    "The repository sync handler rejected a deliberately invalid name and revision with HTTP 400. No sync was started.",
   registered:
     "Static Fastify registration in src/main.ts, including automatic HEAD for GET. No handler invoked.",
   inline:
@@ -178,7 +181,10 @@ app.all("/api/*", async (req, reply) => {
           reply,
           new URL(req.url, origin),
         );
-    if (req.url.startsWith("/api/library/")) {
+    if (
+      req.url === librarySearch ||
+      req.url === "/api/library/" + libraryId + "/"
+    ) {
       assert(object(data));
       if (req.url === librarySearch) {
         assert(
@@ -199,6 +205,13 @@ app.all("/api/*", async (req, reply) => {
   } catch (error) {
     if (error === transaction) result = "transaction";
     else if (error === query) result = "query";
+    else if (
+      req.method === "POST" &&
+      req.url === repositories &&
+      error instanceof ApiError &&
+      error.status === 400
+    )
+      result = "repositoryRejected";
     else if (error instanceof ApiError && error.status === 404)
       result = "notFound";
     else if (error instanceof ApiError && error.status === 405)
@@ -229,12 +242,17 @@ async function dispatch({ method, path }: Entry): Promise<Probe> {
   if (explicit.has(method + " " + path)) return "registered";
   if (inline.has(method + " " + path)) return "inline";
   assert(path.startsWith("/api/"), "Missing Fastify route " + path);
-  const url =
+  let url =
     path === "/api/library/"
       ? librarySearch
       : path === "/api/library/{id}/"
         ? "/api/library/" + libraryId + "/"
         : path.replace(/\{[^/{}]+\}/g, "1");
+  if (
+    path === repositories + "definitions/" ||
+    path === repositories + "archive/"
+  )
+    url += "?name=offline%2Ffixture";
   let body: unknown;
   if (path.endsWith("/import/") && method === "POST")
     body = {
@@ -257,6 +275,9 @@ async function dispatch({ method, path }: Entry): Promise<Probe> {
       : { commit: false };
   if (path === "/api/extras/dashboard/" && method === "PUT")
     body = { layout: ["Address space"], config: { name: "Offline" } };
+  // Only probe input rejection. A valid sync would attempt a public download.
+  if (path === repositories && method === "POST")
+    body = { name: "invalid repository", revision: ".." };
   const res = await app.inject({
     method,
     url,
@@ -268,6 +289,8 @@ async function dispatch({ method, path }: Entry): Promise<Probe> {
         }),
   });
   const result = res.headers["x-coverage"];
+  if (path === repositories && method === "POST")
+    assert.equal(result, "repositoryRejected", "Repository sync validation");
   assert(
     typeof result === "string" && Object.hasOwn(outcomes, result),
     "Unclassified handler result for " + method + " " + path,

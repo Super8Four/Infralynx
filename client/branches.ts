@@ -97,6 +97,7 @@ export function branchSession(
     ...catalog.map((resource) => api(resource.path)),
     "/api/search/",
     "/api/ipam/map/",
+    "/api/dcim/site-map/",
     "/api/dcim/connected-device/",
     "/api/dcim/cable-terminations/",
   ]);
@@ -214,58 +215,176 @@ function diffView(report: Diff, revert: boolean) {
   )}`;
 }
 
-/** Draw an event timeline, not an inferred commit history. Each retained branch
- * has one lane. A fork starts at its stored parent and a merge returns to main.
- * Columns show event order rather than wall-clock duration. */
-function branchGraph(rows: Branch[]) {
-  const lanes = new Map(rows.map((b, i) => [b.id, i + 1]));
-  const events = rows
-    .flatMap((b) => [
-      { id: b.id, time: Date.parse(b.created), merge: false },
-      ...(b.merged_time
-        ? [{ id: b.id, time: Date.parse(b.merged_time), merge: true }]
-        : []),
-    ])
-    .sort(
-      (a, b) =>
-        a.time - b.time || a.id - b.id || Number(a.merge) - Number(b.merge),
-    );
-  const width = Math.max(710, 310 + events.length * 62),
-    height = 72 + rows.length * 46;
-  const y = (lane: number) => 36 + lane * 46;
-  const colors = ["#ef5874", "#60ccda", "#91abff", "#efb672", "#c49af4"];
-  const column = (b: Branch, merge: boolean) =>
-    236 + events.findIndex((e) => e.id === b.id && e.merge === merge) * 60;
+interface HistoryEvent {
+  branch: Branch;
+  at: string;
+  kind: "created" | "updated" | "merged";
+  head: boolean;
+  y: number;
+}
+
+// Only the fork, latest update and merge times are recorded. Each branch has
+// one linked head. Older fork markers show where its lane meets its source.
+function branchGraph(rows: Branch[], session: Session) {
+  const events: HistoryEvent[] = [];
+  const heads = new Map<number, HistoryEvent>();
+  const forks = new Map<number, HistoryEvent>();
+  for (const branch of rows) {
+    const later = Date.parse(branch.last_updated) > Date.parse(branch.created);
+    const fork: HistoryEvent = {
+      branch,
+      at: branch.created,
+      kind: "created",
+      head: !later && !branch.merged_time,
+      y: 0,
+    };
+    forks.set(branch.id, fork);
+    events.push(fork);
+    const head: HistoryEvent = fork.head
+      ? fork
+      : {
+          branch,
+          at: branch.merged_time ?? branch.last_updated,
+          kind: branch.merged_time ? "merged" : "updated",
+          head: true,
+          y: 0,
+        };
+    if (head !== fork) events.push(head);
+    heads.set(branch.id, head);
+  }
+  events.sort(
+    (a, b) =>
+      Date.parse(b.at) - Date.parse(a.at) ||
+      b.branch.id - a.branch.id ||
+      Number(b.head) - Number(a.head),
+  );
+  const step = 46;
+  events.forEach((event, index) => {
+    event.y = (index + 1.5) * step;
+  });
+  const newest = new Map(
+    rows.map((row) => [row.id, heads.get(row.id)?.y ?? 0]),
+  );
+  for (const { branch, y } of forks.values()) {
+    if (branch.parent_id && newest.has(branch.parent_id))
+      newest.set(
+        branch.parent_id,
+        Math.min(newest.get(branch.parent_id) ?? y + 12, y + 12),
+      );
+  }
+
+  // Assign parents before their children. A lane can be reused once its
+  // complete visible interval ends, including all forks from that branch.
+  const lanes = new Map<number, number>();
+  const occupied: number[] = [0];
+  for (const { branch, y } of [...forks.values()].sort((a, b) => b.y - a.y)) {
+    // Keep a few visually distinct lanes even for short, successive forks.
+    let lane =
+      occupied.length <= 4
+        ? occupied.length
+        : (lanes.get(branch.parent_id ?? 0) ?? 0) + 1;
+    while (occupied[lane] !== undefined && occupied[lane] <= y + 12) lane++;
+    occupied[lane] = (newest.get(branch.id) ?? y) - 12;
+    lanes.set(branch.id, lane);
+  }
+  const x = (lane: number) => 12 + lane * 21;
+  const laneOf = (branch: Branch) => lanes.get(branch.id) ?? 1;
+  const tone = (branch: Branch) =>
+    "history-tone-" + (1 + ((laneOf(branch) - 1) % 5));
+  const height = (events.length + 1) * step;
   const open = rows.filter((b) => b.status === "ready").length;
-  return h`<div class="graph-header"><div><h2>Branch history</h2><span class="ip-caption">Select a name to review its changes</span></div>
- <div class="graph-key"><span>${open} ready</span><span>${rows.length - open} merged</span></div></div>
- <div class="branch-canvas" tabindex="0" aria-label="Scroll through branch history">
- <svg xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Branch and merge history" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
- <text x="20" y="41" class="lane-title">main</text>
- <path d="M192 36 H${width - 30}" fill="none" stroke="#7ca8cb" stroke-width="3"/>
- <circle cx="192" cy="36" r="6" fill="#b4d0e7"/>
- ${rows.map((b, i) => {
-   const color = colors[i % colors.length],
-     start = column(b, false),
-     lane = y(i + 1),
-     parent = b.parent_id ? lanes.get(b.parent_id) : 0;
-   const end = b.merged_time ? column(b, true) : width - 42;
-   return h`<g class="graph-branch">
-   <title>${b.parent_name ?? "main"} → ${b.name}${b.merged_time ? " → main" : ""}</title>
-   <line x1="16" y1="${lane - 23}" x2="${width - 15}" y2="${lane - 23}" stroke="currentColor" stroke-opacity=".08"/>
-   <a href="#branch-${b.id}" aria-label="Review ${b.name}"><text x="20" y="${lane + 5}" class="lane-title">${b.name.length > 19 ? b.name.slice(0, 18) + "…" : b.name}</text></a>
-   ${
-     parent === undefined
-       ? h`<text x="${start - 25}" y="${lane - 11}" class="lane-caption">Source removed</text>`
-       : h`
-   <path d="M${start - 27} ${y(parent)} C${start + 2} ${y(parent)} ${start - 28} ${lane} ${start} ${lane}" stroke="${color}" stroke-width="3" fill="none"/>
-   <circle cx="${start - 27}" cy="${y(parent)}" r="4" fill="${color}"/>`
-   }
-   <path d="M${start} ${lane} H${end - 20}" fill="none" stroke="${color}" stroke-width="3"/>
-   <circle cx="${start}" cy="${lane}" r="5" fill="${color}"/>
-   ${b.merged_time ? h`<path d="M${end - 20} ${lane} C${end + 9} ${lane} ${end - 12} 36 ${end + 18} 36" stroke="${color}" stroke-width="3" fill="none"/><circle cx="${end + 18}" cy="36" r="7" fill="#182a38" stroke="${color}" stroke-width="3"/>` : h`<circle cx="${end - 20}" cy="${lane}" r="8" fill="#182a38" stroke="${color}" stroke-width="3"/>`}
-   </g>`;
- })}</svg></div>`;
+  const active = rows.some((b) => session.selected(b) && b.status === "ready");
+  const mainY = step / 2;
+  const trunkEnds = [mainY];
+  const paths = rows.map((branch) => {
+    const start = forks.get(branch.id)?.y ?? mainY;
+    const end = heads.get(branch.id)?.y ?? start;
+    const top = newest.get(branch.id) ?? end;
+    const lane = x(laneOf(branch));
+    const source = branch.parent_id ? lanes.get(branch.parent_id) : 0;
+    if (source === 0) trunkEnds.push(start + 12);
+    if (branch.merged_time) trunkEnds.push(end - 12);
+    return h`<g class="${tone(branch)}">
+      <path d="M${lane} ${top} V${start}"/>
+      ${source === undefined ? "" : h`<path class="history-fork" data-source="${branch.parent_id ?? "main"}" d="M${lane} ${start} q0 12 -10 12 H${x(source)}"/>`}
+      ${branch.merged_time ? h`<path class="history-merge" d="M${lane} ${end} q0 -12 -10 -12 H${x(0)}"/>` : ""}
+    </g>`;
+  });
+  const points = [
+    { cx: x(0), cy: mainY, color: "history-main", current: !active },
+    ...events.map((event) => ({
+      cx: x(laneOf(event.branch)),
+      cy: event.y,
+      color: tone(event.branch),
+      current: event.head && session.selected(event.branch),
+    })),
+  ];
+  const trunkEnd = trunkEnds.reduce((a, b) => Math.max(a, b));
+  return h`<div class="graph-header">
+    <div><h2 id="history-title">Branch history</h2><span class="ip-caption">Newest activity first. Select a branch to review its changes.</span></div>
+    <div class="graph-key"><span>${open} ready</span><span>${rows.length - open} merged</span></div>
+  </div>
+  <div class="branch-canvas" tabindex="0" role="region" aria-labelledby="history-title">
+    <div class="history-frame">
+      <div class="history-tree" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="${Math.max(78, x(occupied.length - 1) + 14)}" height="${height}">
+          ${points.map(
+            (
+              p,
+            ) => h`<g class="${p.color}"><rect x="${p.cx}" y="${p.cy - 12}" width="100%" height="24" fill="currentColor" opacity=".15"/>
+            <line x1="100%" x2="100%" y1="${p.cy - 12}" y2="${p.cy + 12}" stroke="currentColor" stroke-width="4"/></g>`,
+          )}
+          <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path class="history-main" d="M${x(0)} ${mainY} V${trunkEnd}"/>
+            ${paths}
+          </g>
+          ${points.map(
+            (p) => h`<g class="${p.color}">
+            <circle cx="${p.cx}" cy="${p.cy}" r="7" stroke="currentColor" stroke-width="2" class="history-dot"/>
+            ${p.current ? h`<circle cx="${p.cx}" cy="${p.cy}" r="3" fill="currentColor"/>` : ""}
+          </g>`,
+          )}
+        </svg>
+      </div>
+      <div class="history-row history-main">
+        <span class="history-pill">${active ? "" : icon("check")}<span>main</span>${icon("source-branch")}</span>
+        <div class="history-event"><strong>Main inventory</strong><small>${active ? "Merge destination" : "Active in this tab"}</small></div>
+      </div>
+      ${events.map(({ branch, head, kind, at }) => {
+        const parent =
+          branch.parent_name ?? (branch.parent_id ? "removed source" : "main");
+        const source = `Forked from ${parent}`;
+        const caption =
+          kind === "merged"
+            ? "Merged into main"
+            : kind === "created"
+              ? source
+              : branch.description || "Branch updated";
+        const count = branch.change_count ?? 0;
+        const current = session.selected(branch) && branch.status === "ready";
+        const initials = branch.owner
+          .split(/[\s._-]+/)
+          .map((word) => word.charAt(0))
+          .join("")
+          .slice(0, 2)
+          .toUpperCase();
+        return h`<div class="history-row ${tone(branch)} ${head ? "graph-branch" : "history-origin"}" data-event="${kind}">
+          ${
+            head
+              ? h`<a class="history-pill" href="#branch-${branch.id}" title="${branch.name}" aria-label="Review ${branch.name}${current ? ", active in this tab" : ""}">
+            ${current ? icon("check") : ""}<span>${branch.name}</span>${icon(kind === "merged" ? "source-merge" : "source-branch")}</a>`
+              : h`<span class="history-fork-label" title="${branch.name}">${branch.name}</span>`
+          }
+          <div class="history-event">
+            <strong title="${caption}">${caption}</strong>
+            <small>${head ? `${count} ${count === 1 ? "change" : "changes"} · ${kind === "merged" ? "Merged" : "Ready"}` : "Created"}</small>
+          </div>
+          <div class="history-owner" title="${branch.owner}"><span aria-hidden="true">${initials}</span><span>${branch.owner}</span></div>
+          <div class="history-time">${session.time(at)}</div>
+        </div>`;
+      })}
+    </div>
+  </div>`;
 }
 
 function rowView(branch: Branch, session: Session) {
@@ -278,11 +397,11 @@ function rowView(branch: Branch, session: Session) {
   return h`<li class="list-group-item p-3" id="branch-${branch.id}" tabindex="-1" data-branch-row="${branch.id}">
     <div class="d-flex align-items-center flex-wrap gap-2">
       <h3 class="m-0 text-break">${branch.name}</h3>
-      <span class="badge text-bg-${ready ? "success" : "secondary"}">${ready ? "Ready" : "Merged"}</span>
+      <span class="badge history-state-${ready ? "ready" : "merged"}">${ready ? "Ready" : "Merged"}</span>
       ${selected && ready ? h`<span class="badge text-bg-primary">Active in this tab</span>` : ""}
     </div>
     ${branch.description ? h`<p class="message mb-1 mt-1">${branch.description}</p>` : ""}
-    <div class="small text-muted text-break mt-1">From <strong>${branch.parent_name ?? "main"}</strong> · ${branch.change_count ?? 0} ${branch.change_count === 1 ? "change" : "changes"} · <code>${branch.schema_id}</code> · ${branch.owner} · Updated ${session.time(branch.last_updated)}</div>
+    <div class="small text-muted text-break mt-1">From <strong>${branch.parent_name ?? (branch.parent_id ? "removed source" : "main")}</strong> · ${branch.change_count ?? 0} ${branch.change_count === 1 ? "change" : "changes"} · <code>${branch.schema_id}</code> · ${branch.owner} · Updated ${session.time(branch.last_updated)}</div>
     <div class="d-flex gap-2 flex-wrap mt-3">
       ${ready && !selected ? action("select", "Use branch", "primary") : ""}
       ${action("diff", "View changes")} ${ready && !session.maintenance ? action("fork", "Branch from here") : ""}
@@ -350,7 +469,7 @@ export async function branches(session: Session) {
   let pending: Pending | undefined;
   function draw() {
     session.reconcile(rows);
-    mount($("#branch-graph"), branchGraph(rows));
+    mount($("#branch-graph"), branchGraph(rows, session));
     const parent = document.querySelector<HTMLSelectElement>("#branch-parent");
     if (parent) {
       const value = parent.value;

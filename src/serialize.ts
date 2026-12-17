@@ -427,6 +427,21 @@ class View {
     return display(row);
   }
   private raw(row: Row, r: Resource, key: string): unknown {
+    const photo = row.metadata.repository;
+    if (
+      row.path === "dcim/device-types" &&
+      (key === "front_image" || key === "rear_image") &&
+      photo &&
+      typeof photo === "object" &&
+      "id" in photo &&
+      typeof photo.id === "number"
+    ) {
+      const side = key === "front_image" ? "front" : "rear";
+      if ((photo as Record<string, unknown>)[side] === true)
+        return (
+          "/api/library/repositories/definitions/" + photo.id + "/" + side + "/"
+        );
+    }
     const d = row.data,
       id = row.id;
     const linked = (path: string, field: string) =>

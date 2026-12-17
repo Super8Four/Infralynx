@@ -22,6 +22,9 @@ interface Schema {
   maxLength?: number;
   minProperties?: number;
   properties?: Record<string, Schema>;
+  dependentSchemas?: Record<string, Schema>;
+  not?: Schema;
+  writeOnly?: boolean;
   additionalProperties?: Schema | boolean;
   required?: string[];
   items?: Schema;
@@ -275,7 +278,52 @@ function writable(r: Resource, omit: string[] = []) {
     fields[key] = fieldSchema(key, f, true);
     if (f.required) required.push(key);
   }
+  if (fields.tags && r.fields.tags.relation === "extras/tags") {
+    const refs = array({
+      oneOf: [
+        ref("RelatedObject"),
+        {
+          ...str,
+          minLength: 1,
+          maxLength: 100,
+          description: "Exact name of an existing tag.",
+        },
+      ],
+    });
+    fields.tags = {
+      ...refs,
+      description:
+        "Replace all tags. Use an empty list to clear them. Each entry must resolve to an existing tag allowed for this object type.",
+    };
+    fields.add_tags = {
+      ...refs,
+      writeOnly: true,
+      description: "Add existing tags. Omit tags when using this field.",
+    };
+    fields.remove_tags = {
+      ...refs,
+      writeOnly: true,
+      description:
+        "Remove existing tags on update. Omit tags and avoid overlap with add_tags.",
+    };
+  }
   return { fields, required };
+}
+const emptyDelta: Schema = { type: "array", maxItems: 0 };
+function writableRecord(fields: Schemas, required: string[]): Schema {
+  const schema = record(fields, required);
+  if (fields.add_tags) {
+    schema.dependentSchemas = {
+      tags: record({ add_tags: emptyDelta, remove_tags: emptyDelta }, []),
+    };
+  }
+  return schema;
+}
+// Both PUT and POST require the full record. Only an update can remove tags.
+function createInput(schema: Schema, fields: Schemas): Schema {
+  return fields.remove_tags
+    ? { allOf: [schema, record({ remove_tags: emptyDelta }, [])] }
+    : schema;
 }
 function filters(r: Resource) {
   const params = [
@@ -330,7 +378,7 @@ function catalogRoutes(paths: Paths, schemas: Schemas, r: Resource) {
     ),
     [],
   );
-  schemas["Patched" + m + "Request"] = record(fields, []);
+  schemas["Patched" + m + "Request"] = writableRecord(fields, []);
   schemas[m + "Request"] = { allOf: [patch, record({}, required)] };
   const options = (): Operation =>
     get(prefix + "_options", "Inspect " + r.name + " fields", ref("Options"));
@@ -338,7 +386,7 @@ function catalogRoutes(paths: Paths, schemas: Schemas, r: Resource) {
   const create = write(
     r.operations.post,
     "Create " + r.name,
-    singleOrBatch(input),
+    singleOrBatch(createInput(input, fields)),
     singleOrBatch(row),
     201,
   );
@@ -397,7 +445,171 @@ function catalogRoutes(paths: Paths, schemas: Schemas, r: Resource) {
     options: { ...options(), operationId: prefix + "_detail_options" },
   };
 }
+function repositoryRoutes(paths: Paths, schemas: Schemas) {
+  const base = "/api/library/repositories/";
+  const definitions = base + "definitions/";
+  const detail = definitions + "{id}/";
+  const read =
+    "Available to any authenticated user. Repository data is shared across inventory branches. Omit the branch header.";
+  const name = {
+    ...str,
+    description: "Public GitHub repository in owner/repository form.",
+    maxLength: 140,
+    pattern:
+      "^[A-Za-z0-9][A-Za-z0-9-]{0,38}/[A-Za-z0-9_-][A-Za-z0-9_.-]{0,99}$",
+  };
+  const revision = {
+    ...str,
+    description: "HEAD, a commit SHA or a branch name.",
+    minLength: 1,
+    maxLength: 120,
+    pattern: "^(?!.*\\.\\.)[A-Za-z0-9][A-Za-z0-9_.-]*(?:/[A-Za-z0-9_.-]+)*$",
+  };
+  const select = { ...query("name", name), required: true };
+  const job = ref("RepositorySyncJob");
+  const binary = { schema: { ...str, format: "binary" } };
+  schemas.RepositorySyncRequest = {
+    ...record({ name, revision }),
+    additionalProperties: false,
+  };
+  schemas.RepositorySyncJob = {
+    ...record(
+      {
+        name,
+        status: { ...str, enum: ["loading", "complete", "failed"] },
+        definitions: count,
+        images: count,
+        error: str,
+      },
+      ["name", "status", "definitions", "images"],
+    ),
+    additionalProperties: false,
+  };
+  schemas.DeviceRepository = {
+    ...record({
+      name,
+      revision: str,
+      definitions: count,
+      images: count,
+      linked: {
+        ...count,
+        description: "Images matched to a device definition.",
+      },
+      updated: { ...str, format: "date-time" },
+    }),
+    additionalProperties: false,
+  };
+  const item = {
+    id,
+    slug: str,
+    model: str,
+    manufacturer: str,
+    front: bool,
+    rear: bool,
+  };
+  schemas.RepositoryItem = { ...record(item), additionalProperties: false };
+  schemas.RepositoryDefinition = {
+    ...record({ ...item, yaml: str }),
+    additionalProperties: false,
+  };
+  paths[base] = {
+    get: {
+      ...get(
+        "library_repositories_list",
+        "List installed device repositories and sync progress",
+        record({
+          repositories: array(ref("DeviceRepository")),
+          job: nullable(job),
+        }),
+      ),
+      description: read,
+    },
+    post: {
+      ...write(
+        "library_repositories_sync",
+        "Start a public GitHub repository sync",
+        ref("RepositorySyncRequest"),
+        record({ job }),
+        202,
+      ),
+      description:
+        "Operator access required. Omit the branch header. Poll this endpoint with GET for progress. Successful sync replaces this repository's catalog. Import a definition separately to create inventory records.",
+    },
+  };
+  paths[definitions] = {
+    get: {
+      ...get(
+        "library_repository_definitions_list",
+        "Search a device repository",
+        record({
+          count,
+          results: { ...array(ref("RepositoryItem")), maxItems: 25 },
+        }),
+        [
+          select,
+          query(
+            "q",
+            { ...str, maxLength: 200 },
+            "Search manufacturer, model or slug.",
+          ),
+        ],
+      ),
+      description:
+        read + " Count covers all matches. Up to 25 summaries are returned.",
+    },
+  };
+  paths[detail] = {
+    parameters: [idParam],
+    get: {
+      ...get(
+        "library_repository_definitions_retrieve",
+        "Read the definition and its YAML",
+        ref("RepositoryDefinition"),
+      ),
+      description: read,
+    },
+  };
+  for (const side of ["front", "rear"]) {
+    paths[detail + side + "/"] = {
+      parameters: [idParam],
+      get: {
+        operationId: "library_repository_definitions_" + side,
+        summary: "Read the " + side + " elevation image",
+        description: read,
+        responses: {
+          200: {
+            description: "Device elevation image",
+            content: {
+              "image/png": binary,
+              "image/jpeg": binary,
+              "image/webp": binary,
+            },
+          },
+          ...failures(400, 403, 404, 500),
+        },
+      },
+    };
+  }
+  paths[base + "archive/"] = {
+    get: {
+      operationId: "library_repositories_archive",
+      summary: "Download the repository backup",
+      description: read,
+      parameters: [select],
+      responses: {
+        200: {
+          description:
+            "Gzip-compressed tar archive of device YAML and elevation images",
+          content: { "application/gzip": binary },
+          headers: { "Content-Disposition": { schema: str } },
+        },
+        ...failures(400, 403, 404, 500),
+      },
+    },
+  };
+}
 function libraries(paths: Paths, schemas: Schemas) {
+  repositoryRoutes(paths, schemas);
   const kinds = [
     "device-types",
     "module-types",
@@ -479,22 +691,31 @@ function libraries(paths: Paths, schemas: Schemas) {
         description: "Preview with true. Save all definitions with false.",
       },
     };
-    if (kind === "device-types")
+    if (kind === "device-types") {
       input.format = {
         const: "infralynx",
         description:
           "Use the Infralynx device type import format. Omit for library YAML.",
       };
+      input.repository_definition = {
+        ...id,
+        description:
+          "Optional ID from a synced repository. Omit format and supply the exact YAML returned by the definition endpoint to link its elevation images.",
+      };
+    }
     const result = (dry: boolean) =>
       record({
         dry_run: { const: dry },
         count,
         results: array(ref("ImportResult")),
       });
+    const payload = record(input, ["yaml", "dry_run"]);
+    if (kind === "device-types")
+      payload.not = { required: ["format", "repository_definition"] };
     const post = write(
       prefix + "_import",
       "Import " + kind + " from YAML",
-      record(input, ["yaml", "dry_run"]),
+      payload,
       result(true),
     );
     post.responses["200"] = response("Preview rolled back", result(true));
@@ -543,7 +764,7 @@ function allocations(paths: Paths) {
       post: write(
         prefix + "_create",
         "Allocate " + r.name,
-        singleOrBatch(record(fields, required)),
+        singleOrBatch(createInput(writableRecord(fields, required), fields)),
         singleOrBatch(ref(r.model)),
         201,
       ),
@@ -811,6 +1032,41 @@ function ipMapRoute(paths: Paths, schemas: Schemas) {
     ranges: array(summary),
     cells: { ...array(ref("IPMapCell")), maxItems: 256 },
   });
+  schemas.SiteMap = record({
+    sites: array(
+      record({
+        id,
+        name: str,
+        status: str,
+        region: str,
+        address: str,
+        point: nullable(
+          record({
+            latitude: { type: "number" },
+            longitude: { type: "number" },
+            precision: { type: "string", enum: ["coordinates", "city"] },
+          }),
+        ),
+        devices: count,
+        racks: count,
+        locations: count,
+        prefixes: count,
+        clusters: count,
+      }),
+    ),
+  });
+  paths["/api/dcim/site-map/"] = {
+    get: get(
+      "dcim_site_map_retrieve",
+      "Read branch site locations and inventory counts",
+      ref("SiteMap"),
+    ),
+    options: get(
+      "dcim_site_map_options",
+      "Inspect site map metadata",
+      ref("Options"),
+    ),
+  };
   paths["/api/ipam/map/"] = {
     get: {
       ...get("ipam_map_retrieve", "Map IP address usage", ref("IPMap"), [
@@ -1444,6 +1700,7 @@ function document() {
     "dcim/connected-device",
     "dcim/cable-terminations",
     "ipam/map",
+    "dcim/site-map",
   ]);
   for (const [path, item] of Object.entries(paths)) {
     if (

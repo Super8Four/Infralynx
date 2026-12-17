@@ -12,6 +12,12 @@ import {
 import { componentNames, templatePath } from "./components.ts";
 import { validate } from "./validate.ts";
 import { parseAddress } from "./ipam.ts";
+import {
+  checkPlacement,
+  checkTagTypes,
+  copyRackType,
+  tagAssignments,
+} from "./prerequisites.ts";
 
 export interface Row {
   path: string;
@@ -64,8 +70,15 @@ function keysFor(r: Resource, d: Data) {
       ["asset_tag"],
       ["virtual_chassis", "vc_position"],
     ],
-    Rack: [["site", "location", "name"], ["asset_tag"]],
-    VirtualMachine: [["cluster", "tenant", "name"]],
+    VirtualMachine: d.cluster
+      ? [["cluster", "tenant", "name"]]
+      : d.device
+        ? [["cluster", "device", "tenant", "name"]]
+        : [],
+    Rack: d.location
+      ? [["asset_tag"], ["location", "name"], ["location", "facility_id"]]
+      : [["asset_tag"]],
+    Cluster: d.group ? [["group", "name"]] : [],
     VLANGroup: [
       ["scope_type", "scope_id", "name"],
       ["scope_type", "scope_id", "slug"],
@@ -110,7 +123,7 @@ function sameKey(keys: string[], a: Data, b: Data, model: string) {
     v !== "" &&
     v !== undefined &&
     keys.every((k) =>
-      model === "Device" && k === "name"
+      (model === "Device" || model === "VirtualMachine") && k === "name"
         ? String(a[k]).toLowerCase() === String(b[k]).toLowerCase()
         : a[k] === b[k],
     )
@@ -273,7 +286,14 @@ export class Inventory {
         );
       return rows[0].id;
     }
-    const id = positiveId(value);
+    if (
+      (typeof value !== "number" && typeof value !== "string") ||
+      !/^\d+$/.test(String(value)) ||
+      !Number.isSafeInteger(Number(value)) ||
+      Number(value) < 1
+    )
+      invalid(key, "Supply a positive ID or related object attributes.");
+    const id = Number(value);
     if (!this.maybe(path, id))
       invalid(
         key,
@@ -335,7 +355,18 @@ export class Inventory {
     if (models[0] && models[1] && !compatible(models[0], models[1]))
       invalid("non_field_errors", "Incompatible cable termination types.");
   }
-  private check(r: Resource, d: Data, id: number) {
+  private check(r: Resource, d: Data, id: number, input: unknown) {
+    if (r.model === "Tag") checkTagTypes(this, d, id);
+    if (r.fields.tags?.relation === "extras/tags" && object(input)) {
+      d.tags = tagAssignments(
+        this,
+        r,
+        input,
+        d,
+        !this.maybe(r.path, id),
+        (field, value) => this.resolve("extras/tags", field, value),
+      );
+    }
     if (r.model === "Cable") this.checkCable(d, id);
     if (
       r.fields.cable &&
@@ -366,6 +397,7 @@ export class Inventory {
     }
     for (const [key, f] of Object.entries(r.fields)) {
       const value = d[key];
+      if (key === "tags" && f.relation === "extras/tags") continue;
       if (!f.relation || f.readOnly || value == null) continue;
       if (Array.isArray(value)) {
         if (f.type !== "array")
@@ -524,19 +556,9 @@ export class Inventory {
         "subdevice_role",
         "Must delete all device bay templates associated with this device before declassifying it as a parent device.",
       );
-    if (r.model === "Device" || r.model === "Rack") {
-      if (
-        d.location &&
-        this.get("dcim/locations", Number(d.location)).data.site !== d.site
-      )
-        invalid("location", "Location must belong to the selected site.");
-      if (d.rack && this.get("dcim/racks", Number(d.rack)).data.site !== d.site)
-        invalid("rack", "Rack must belong to the selected site.");
-    }
+    checkPlacement(this, r, d, id);
     if (r.model === "Device") {
       const type = this.get("dcim/device-types", Number(d.device_type)).data;
-      if (!d.platform && !this.maybe(r.path, id))
-        d.platform = type.default_platform;
       if (d.position) this.checkMount(id, d, type);
     }
     if (r.model === "DeviceType") {
@@ -656,7 +678,7 @@ export class Inventory {
       old = id === undefined ? undefined : this.get(path, id);
     const data = validate(r, input, old?.data, partial);
     const number = id ?? (this.ids.get(path) ?? 0) + 1;
-    this.check(r, data, number);
+    this.check(r, data, number, input);
     const now = new Date().toISOString();
     const row = {
       path,
@@ -676,6 +698,13 @@ export class Inventory {
       current_row: row,
     });
     if (!old && r.model === "Device") this.instantiate(row);
+    if (old && r.model === "RackType") {
+      for (const rack of this.all("dcim/racks")) {
+        if (rack.data.rack_type !== number) continue;
+        const values = { ...rack.data };
+        if (copyRackType(values, data)) this.save(rack.path, {}, rack.id, true);
+      }
+    }
     return row;
   }
   private instantiate(device: Row) {

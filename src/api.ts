@@ -1,3 +1,8 @@
+import {
+  repositoryApi,
+  definition as repositoryItem,
+} from "./library/routes.ts";
+import { siteMap } from "./site-map.ts";
 import { hostname } from "node:os";
 import type { Pool } from "pg";
 import type { FastifyReply, FastifyRequest } from "fastify";
@@ -45,6 +50,7 @@ const computed = [
   "dcim/connected-device",
   "dcim/cable-terminations",
   "ipam/map",
+  "dcim/site-map",
 ];
 const directories = [...catalog.map((r) => r.path), ...computed];
 const applications = [
@@ -96,6 +102,8 @@ export async function api(
     transact(pool, user.username, write, fn, dry);
   if (directory === "extras/dashboard")
     return dashboardSettings(pool, user, method, body);
+  if (url.pathname.startsWith("/api/library/repositories/"))
+    return repositoryApi(pool, url, method, body, reply);
   if (app === "library") {
     if (!get) throw denied();
     return browseLibrary(url);
@@ -165,7 +173,10 @@ export async function api(
     if (
       action ||
       (pk && !/^[1-9]\d*$/.test(pk)) ||
-      (pk && (path === "dcim/connected-device" || path === "ipam/map"))
+      (pk &&
+        (path === "dcim/connected-device" ||
+          path === "ipam/map" ||
+          path === "dcim/site-map"))
     )
       throw notFound();
     if (method === "OPTIONS") return { name: collection, actions: {} };
@@ -174,6 +185,7 @@ export async function api(
     if (path === "core/object-types") return objectTypes(url, key);
     if (path === "core/object-changes") return changes(pool, url, user, key);
     if (path === "users/users") return principals(pool, url, user, key);
+    if (path === "dcim/site-map") return run(siteMap);
     if (path === "ipam/map") return run((inv) => ipMap(inv, url));
     return run((inv) => topology(inv, url));
   }
@@ -196,10 +208,38 @@ export async function api(
     const native = body.format === "infralynx" || body.format === "netbox";
     const records = definitions(body.yaml, kind, native);
     const dry = body.dry_run;
-    const results = await run(
-      (inv) => importDefinitions(inv, records, kind),
-      dry,
-    );
+    let linked: Awaited<ReturnType<typeof repositoryItem>> | undefined;
+    if (body.repository_definition !== undefined) {
+      if (
+        kind !== "device-types" ||
+        native ||
+        typeof body.repository_definition !== "number" ||
+        !Number.isSafeInteger(body.repository_definition) ||
+        body.repository_definition < 1
+      )
+        invalid(
+          "repository_definition",
+          "Select a valid device type definition.",
+        );
+      linked = await repositoryItem(pool, body.repository_definition);
+      if (linked.yaml !== body.yaml)
+        invalid(
+          "repository_definition",
+          "The selected library definition has changed. Preview it again.",
+        );
+    }
+    const results = await run((inv) => {
+      const result = importDefinitions(inv, records, kind);
+      if (linked) {
+        const row = inv.get(path, result[0].id);
+        row.metadata.repository = {
+          id: linked.id,
+          front: linked.front,
+          rear: linked.rear,
+        };
+      }
+      return result;
+    }, dry);
     reply.code(dry ? 200 : 201);
     return { dry_run: dry, count: results.length, results };
   }

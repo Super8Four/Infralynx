@@ -1,5 +1,11 @@
 # Changes
 
+## [0.1.0-alpha.8](releases/v0.1.0-alpha.8.md) - 2026-12-16
+
+- Added the original animated sign-in, N8E3T4 attribution, vertical branch history, mapped sites and sample virtualization inventory.
+- Added inline tags and stronger creation and placement rules.
+- Added public GitHub and local catalog import, image preview and data-only archive export. Fixed device and module bay defaults in YAML exports.
+
 ## [0.1.0-alpha.7](releases/v0.1.0-alpha.7.md) - 2026-12-16
 
 - Install 19 registry options once and preserve operator overrides. Add seven optional IP and ASN presets and a branch-aware registry settings page.

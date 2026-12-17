@@ -4,6 +4,7 @@ import type { Actor } from "./core.ts";
 
 export const widgets = new Set([
   "Address space",
+  "Site map",
   "Organization",
   "IPAM",
   "DCIM",

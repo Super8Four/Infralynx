@@ -53,13 +53,14 @@ Open the same loopback URL. Use the username in `.env` and retrieve `admin_passw
 
 ## 3. Optional demonstration inventory
 
-For a disposable test installation, run the explicit seed command once. It writes to the main inventory and persists in PostgreSQL. An empty database receives 189 synthetic objects across three documentation networks. A marker prevents subsequent runs from resetting edits. Existing address overlaps can reduce these counts.
+For a disposable test installation, run the explicit seed command once. It writes to the main inventory and persists in PostgreSQL. An empty database receives 189 base objects plus 16 topology records across three documentation networks. A marker prevents subsequent runs from resetting edits. Existing address overlaps can reduce these counts.
 
 ```sh
 docker compose exec -T app sh -ec '
   PGPASSWORD="$(cat /run/secrets/db_password)"
   export PGPASSWORD ALLOW_DEMO_SEED=true
   node dist/demo.js
+  node dist/demo-topology.js
   exec node dist/demo-branches.js
 '
 ```

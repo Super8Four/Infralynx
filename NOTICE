@@ -10,3 +10,7 @@ Infralynx contains adapted code, contracts and assets from NetBox v4.7.7.
 The TypeScript server and UI adaptations are changes from the original.
 Device type library schemas and fixtures are distributed under CC0-1.0.
 See licenses and public asset notices.
+
+Map boundaries and city data from Natural Earth v5.1.2 (public domain).
+The N8E3T4 mark is supplied by the project owner for identification.
+The Infralynx sign-in landscape was generated for this project.

@@ -191,3 +191,7 @@ The [comparison tool](../tools/api-coverage.ts) verifies the SHA-256 digest of t
 The tool injects synthetic requests in memory through the real [API dispatcher](../src/api.ts) with a write-capable test identity and ID 1 for numeric path variables. It checks the Eaton search and detail against the bundled archive. The storage boundary stops every transaction or SQL query before connecting. Dedicated Fastify routes, including preferences, settings, readiness and session management, receive a static registration check only. Each record identifies its source and target operation IDs, classification and dispatch outcome. The report distinguishes a 404 from a 405 and flags routes that disagree with the generated schema.
 
 This comparison does not exercise live authentication, response payloads, persistence, object permissions or side effects. It cannot find an endpoint absent from both schemas. For behavior evidence, consult [differential testing](DIFFERENTIAL.md) and the separate [cluster tests](../tests/cluster.ts).
+
+## Alpha.8 endpoints
+
+Use [GET /api/dcim/site-map/](SITE_MAP.md) for branch-specific locations and counts. [Device library repositories](DEVICE_REPOS.md) support sync, search, image reads and type-only archives. [Tag operations](TAGS.md) are documented for 92 writable models. The generated schema covers 292 paths and 1,600 operations including HEAD and OPTIONS.

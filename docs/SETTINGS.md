@@ -1,6 +1,6 @@
 # Application settings
 
-Open **Settings** in the sidebar. Display, Inventory, Branching, Sessions, Banners and Sign-in method each have a page. [Registries](REGISTRIES.md) manages IPAM records in the selected inventory. The other pages manage shared configuration.
+Open **Settings** in the sidebar. Display, Inventory, Branching, Sessions, Banners and Sign-in method each have a page. [Registries](REGISTRIES.md) manages IPAM records in the selected inventory. [Device library](DEVICE_REPOS.md) manages shared definition catalogs. The other pages manage shared configuration.
 
 The operator can read and update 19 controls through `GET` and `PATCH /api/settings/`. Send a JSON object containing only the changed keys. GET includes a read-only `timeZones` array. The picker can be filtered by city or region. Choose a listed value, check the preview and save. A successful patch returns the full effective settings. The service checks the merged values under a PostgreSQL row lock, so competing edits to different keys are preserved. A failed patch saves nothing.
 

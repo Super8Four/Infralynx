@@ -38,7 +38,12 @@ interface Options {
   operator?: boolean;
   enabled?: boolean;
   raw?: string;
-  rows?: (typeof row)[];
+  rows?: (Omit<typeof row, "merged_time"> & {
+    merged_time: string | null;
+    parent_id?: number | null;
+    parent_name?: string | null;
+    change_count?: number;
+  })[];
   conflict?: boolean;
   maintenance?: boolean;
 }
@@ -333,6 +338,78 @@ test("conflicts block commits, and deleting a branch requires a separate confirm
   assert.equal(calls.at(-1)?.path, base + "7/");
   assert.equal(calls.at(-1)?.branch, null);
   assert.equal(document.querySelector("[data-branch-row]"), null);
+});
+test("branch history places the newest linked heads first and joins forks to the actual parent", async () => {
+  const child = {
+    ...row,
+    id: 9,
+    schema_id: "abcd2345",
+    name: "child",
+    parent_id: row.id,
+    parent_name: row.name,
+    change_count: 4,
+    created: "2026-01-03T00:00:00Z",
+    last_updated: "2026-01-04T00:00:00Z",
+  };
+  const merged = {
+    ...row,
+    id: 8,
+    schema_id: "abc12345",
+    name: "merged",
+    status: "merged",
+    merged_time: "2026-01-05T00:00:00Z",
+  };
+  await openPage({ rows: [row, child, merged] });
+  const graph = find("#branch-graph");
+  const links = [
+    ...graph.querySelectorAll<HTMLAnchorElement>(".graph-branch a"),
+  ];
+  assert.deepEqual(
+    links.map((a) => a.hash),
+    ["#branch-8", "#branch-9", "#branch-7"],
+  );
+  assert.ok(
+    links.every((a) =>
+      document.querySelector(a.hash)?.matches("[data-branch-row]"),
+    ),
+  );
+  assert.equal(graph.querySelectorAll(".history-merge").length, 1);
+  assert.equal(
+    graph.querySelectorAll('.history-fork[data-source="7"]').length,
+    1,
+  );
+  assert.equal(
+    graph.querySelectorAll('.history-fork[data-source="main"]').length,
+    2,
+  );
+  assert.equal(
+    graph.querySelectorAll(".history-dot").length,
+    graph.querySelectorAll(".history-row").length,
+  );
+  assert.match(
+    find(".graph-branch time").textContent,
+    /01\/04\/2026 18:00:00 America\/Chicago/,
+  );
+  assert.match(graph.textContent, /4 changes/);
+  assert.match(graph.textContent, /Forked from QA <b>work<\/b>/);
+  assert.equal(graph.querySelector("b"), null);
+});
+test("a removed source never gains a fabricated line to main", async () => {
+  await openPage({
+    rows: [
+      { ...row, parent_id: 4, parent_name: null, last_updated: row.created },
+    ],
+  });
+  assert.equal(document.querySelector("#branch-graph .history-fork"), null);
+  assert.match(
+    find("#branch-graph .history-event:last-child").textContent,
+    /Main inventory/,
+  );
+  assert.match(
+    find(".graph-branch .history-event").textContent,
+    /removed source/,
+  );
+  assert.equal(document.querySelectorAll(".history-origin").length, 0);
 });
 test("maintenance prevents branch commits, creation and deletion", async () => {
   const { calls } = await openPage({ maintenance: true });
