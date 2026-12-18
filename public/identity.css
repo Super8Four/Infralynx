@@ -48,8 +48,7 @@
   padding: clamp(30px, 6vh, 84px) 0 clamp(24px, 4.8vh, 60px);
 }
 #app .sign-in .lynx-brand {
-  font-size: 2.05rem;
-  color: #fff;
+  width: clamp(170px, 23svh, 220px);
 }
 .signin-fields {
   width: 100%;
@@ -374,8 +373,8 @@
     gap: 30px;
   }
   #app .sign-in .lynx-brand {
-    font-size: 1.46rem;
-    margin-bottom: clamp(100px, calc(42svh - 160px), 208px);
+    width: clamp(130px, 39vw, 166px);
+    margin-bottom: clamp(44px, calc(42svh - 218px), 150px);
     filter: drop-shadow(1px 1px 5px #05121e);
   }
   .signin-fields h1 {

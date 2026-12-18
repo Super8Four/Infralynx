@@ -99,7 +99,15 @@ test("all local stylesheet references and shell assets resolve without a remote 
     const path =
       element.getAttribute("src") ?? element.getAttribute("href") ?? "";
     assert.match(path, /^\/static\//);
-    assert.ok(existsSync(path.replace(/^\/static/, "public")), path);
+    assert.ok(
+      existsSync(
+        new URL(path, "http://localhost").pathname.replace(
+          /^\/static/,
+          "public",
+        ),
+      ),
+      path,
+    );
   }
   for (const name of ["infralynx", "infralynx-external", "ui"]) {
     const css = readFileSync(`public/${name}.css`, "utf8");
@@ -115,7 +123,11 @@ test("login form submits same-origin JSON, labels identify both inputs and error
   );
   await start();
   assert.equal(doc.title, "Log In | Infralynx");
-  assert.ok(doc.querySelector('.lynx-brand img[src="/static/lynx.svg"]'));
+  assert.ok(
+    doc.querySelector(
+      '.lynx-brand img[src="/static/infralynx-dark.svg"][alt="Infralynx"]',
+    ),
+  );
   assert.doesNotMatch(doc.body.textContent ?? "", /netbox/i);
   assert.equal(doc.documentElement.dataset.bsTheme, "dark");
   assert.doesNotMatch(doc.body.textContent ?? "", /community/i);
@@ -331,7 +343,7 @@ test("home counts come from the API, menu links cover each exposed collection, t
       r.path,
     );
   assert.equal(
-    doc.querySelector("aside .lynx-brand")?.textContent,
+    doc.querySelector("aside .lynx-brand")?.textContent?.trim(),
     "Infralynx",
   );
   assert.doesNotMatch(doc.body.textContent ?? "", /netbox/i);

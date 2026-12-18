@@ -4,7 +4,7 @@
 - Use isolated cluster services only. Offline source analysis, compilation and pure unit checks can use the workspace.
 Owner approved infralynx-test and direct ARM64 import to the configured Pi with public upstream base images. No public ingress. Kubeconfig remains on Pi.
 
-- Subsequent owner direction supersedes the initial visual parity goal. Use Infralynx, a wireframe lynx, a dark default, Salty Dog blue, crimson and gunmetal. Keep upstream names only in attribution, compatibility references and historical comparisons.
+- Subsequent owner direction supersedes the initial visual parity goal. Use Infralynx, the [lynx profile and lowercase wordmark](docs/BRAND.md), a dark default, Salty Dog blue, crimson and gunmetal. Keep upstream names only in attribution, compatibility references and historical comparisons.
 - Use strict TypeScript for authored executable application and deployment logic. Browser code compiles separately. The optional upstream reference runs independently and is excluded from the application image.
 - Test on private HTTP using temporary access to the approved LAN. The app remains a ClusterIP service.
 

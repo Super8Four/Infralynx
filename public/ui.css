@@ -2,27 +2,27 @@
 #app {
   height: 100%;
 }
-.lynx-brand,
-.navbar-brand .lynx-brand {
+.lynx-brand {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.27em;
-  color: #103449;
-  font: 720 clamp(2.1rem, 9vw, 2.8rem)/1.1 Inter, system-ui, sans-serif;
-  letter-spacing: -0.052em;
+  max-width: 100%;
   text-decoration: none;
 }
-.navbar-brand .lynx-brand {
-  font-size: clamp(1.08rem, 4.9vw, 1.56rem);
-  padding: 0.17em 0;
+.lynx-brand img,
+.lynx-brand picture {
+  display: block;
+  width: 100%;
+  height: auto;
 }
-[data-bs-theme="dark"] .lynx-brand {
-  color: #e7edf3;
+#app .navbar-vertical .lynx-brand {
+  width: 196px;
+  padding: 0;
 }
-.lynx-brand img {
-  width: 2em;
-  height: 2em;
+@media (max-width: 991.98px) {
+  #app .navbar-vertical .lynx-brand {
+    width: clamp(104px, 36vw, 154px);
+  }
 }
 .page-wrapper,
 #page-content .card,
@@ -34,7 +34,8 @@
   max-width: 100%;
 }
 @media (max-width: 575.98px) {
-  .page-wrapper, #page-content {
+  .page-wrapper,
+  #page-content {
     width: 100%;
   }
   #page-content .page-header .btn-list {

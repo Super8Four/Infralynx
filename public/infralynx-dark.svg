@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 348 260" width="348" height="260" role="img">
+  <title>Infralynx — IPAM • DCIM • CONNECTED</title>
+  <g transform="translate(82 0)"><g transform="translate(4 4)">
+    <path fill="#91b7da" d="M44 0 96 61Q117 69 138 86L146 102 165 126 150 145 136 160 141 147 126 148 111 144Q92 147 80 168L85 153Q75 155 65 160 82 145 99 141L88 134Q68 128 55 141 44 151 38 167 36 145 44 130 18 136 1 154 10 122 42 94 23 100 11 110 28 80 50 69 48 48 56 24L43 12 54 19Z"/>
+    <path fill="#eff5fc" d="M44 0 96 61Q117 69 138 86L146 102 165 126 150 145 136 160 141 147 126 148 111 144Q92 147 80 168L85 153 65 160Q90 136 119 136L103 117 65 96Q45 107 34 124L52 92 57 80Q47 53 56 24L43 12 54 19Z"/>
+    <path fill="#203d55" d="M62 31 98 76 97 68Q113 74 134 90L141 105 157 126 146 126 152 134 146 141 127 143 111 138Q93 144 83 150L89 142 68 151 74 145Q60 149 49 155L63 138 52 143Q61 123 85 103 64 107 40 120 52 102 66 90 55 66 62 31Z"/>
+    <path fill="#eff5fc" d="M63 49Q68 64 82 79L72 85Q64 72 63 49ZM70 109Q108 111 133 125 98 114 70 109ZM58 118Q94 116 128 128 89 120 58 118ZM55 127Q94 126 123 133 89 128 55 130Z"/>
+    <path fill="#ff486a" d="M103 94 128 100 137 117 126 109 117 107 112 101Z"/>
+    <path fill="#eff5fc" d="M103 94 129 99 137 117 126 104 112 100Z"/>
+  </g></g>
+   <g fill="#eff5fc" fill-rule="evenodd">
+     <path d="M6 188H11V225H6ZM25 188H30L53 216V188H58V225H53L30 197V225H25ZM72 188H98V193H77V204H96V209H77V225H72Z"/>
+     <path d="M109 188H124C142 188 144 207 131 211L141 225H135L125 212H114V225H109ZM114 193V207H124C137 207 137 193 124 193Z"/>
+     <path d="M148 225 164 188H170L186 225H180L176 216H158L154 225ZM160 211H174L167 194Z"/>
+   </g>
+   <path fill="#ff486a" d="M195 188H200V220H218V225H195ZM222 188H228L239 205 250 188H256L241.5 210V225H236.5V210ZM266 188H271L294 216V188H299V225H294L271 197V225H266ZM309 188H315L325 202 335 188H341L328 206 342 225H336L325 210 314 225H308L322 206Z"/>
+   <g transform="translate(36 244) scale(1.1)" fill="none" stroke="#91b7da" stroke-width="1.45" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="square"><path transform="translate(0)" d="M1 0V10"/><path transform="translate(6.496)" d="M.6 10V0H4.5C9 0 9 6 4.5 6H.6"/><path transform="translate(18.992)" d="M0 10 4 0 8 10M1.6 6.3H6.4"/><path transform="translate(31.488)" d="M0 10V0L4.9 6.5 9.8 0V10"/><circle cx="56.479" cy="5" r="2" stroke="none" fill="#91b7da"/><path transform="translate(71.471)" d="M.6 0H3.5C9.4 0 9.4 10 3.5 10H.6Z"/><path transform="translate(83.967)" d="M8 1.6Q6.7 0 4.3 0C-1.1 0-1.1 10 4.3 10Q6.6 10 8 8.5"/><path transform="translate(96.463)" d="M1 0V10"/><path transform="translate(102.959)" d="M0 10V0L4.9 6.5 9.8 0V10"/><circle cx="127.95" cy="5" r="2" stroke="none" fill="#91b7da"/><path transform="translate(142.942)" d="M8 1.6Q6.7 0 4.3 0C-1.1 0-1.1 10 4.3 10Q6.6 10 8 8.5"/><path transform="translate(155.438)" d="M4 0C-1.5 0-1.5 10 4 10S9.5 0 4 0Z"/><path transform="translate(167.934)" d="M0 10V0L8 10V0"/><path transform="translate(180.43)" d="M0 10V0L8 10V0"/><path transform="translate(192.926)" d="M7.5 0H.7V10H7.5M.7 5H6.2"/><path transform="translate(205.421)" d="M8 1.6Q6.7 0 4.3 0C-1.1 0-1.1 10 4.3 10Q6.6 10 8 8.5"/><path transform="translate(217.917)" d="M0 0H8M4 0V10"/><path transform="translate(230.413)" d="M7.5 0H.7V10H7.5M.7 5H6.2"/><path transform="translate(242.909)" d="M.6 0H3.5C9.4 0 9.4 10 3.5 10H.6Z"/></g>
+</svg>

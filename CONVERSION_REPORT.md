@@ -1,6 +1,6 @@
 # Infralynx conversion report
 
-**PARTIALLY CONVERTED** | v0.1.0-alpha.8 · 2026-12-15
+**PARTIALLY CONVERTED** | v0.1.0-alpha.9 · 2026-12-17
 
 Infralynx is an independent Node.js application with a PostgreSQL schema, Valkey sessions, administrative controls, a browser interface and a versioned test image. It is suitable for isolated evaluation with synthetic data. A production replacement still requires substantial work on compatibility, migration, authorization and capacity.
 
@@ -10,7 +10,7 @@ Infralynx is an independent Node.js application with a PostgreSQL schema, Valkey
 - [Device Type Library bdb50c3783d392308ebba5384b179e4ec15dc523](https://github.com/netbox-community/devicetype-library/tree/bdb50c3783d392308ebba5384b179e4ec15dc523) supplies device, module, module bay and rack definitions. The offline snapshot contains 20,051 YAML records. The separate PostgreSQL catalog imported 3,131 image files from a pinned archive.
 - The application server, CLI, browser, tests, parsers, comparison tools and deployment programs are authored in TypeScript. The browser and production server execute compiled JavaScript. Styles, markup, migrations and deployment configuration use their native formats. Only the isolated reference image uses the upstream Python runtime. The standalone bundle and request path require neither Python nor the reference service.
 - Fastify handles HTTP and cookies, pg supplies PostgreSQL access, the redis client speaks to Valkey, Ajv checks schemas, yaml handles documents and ipaddr.js parses addresses. The remaining packages, 45 upstream Python runtime requirements, browser dependencies, their replacements and gaps are in [Dependencies](DEPENDENCIES.md). A module rename does not establish compatibility.
-- The revised identity replaces the legacy logos and edition label. A side-profile wireframe lynx, hand-drawn signature, stroke icons, Inter type, gunmetal surfaces, dark blue navigation and crimson actions implement the owner's later visual direction. Keep the license and attribution notices intact.
+- The revised identity replaces the legacy logos and edition label. A [lynx profile and lowercase wordmark](docs/BRAND.md), stroke icons, Inter type, gunmetal surfaces, dark blue navigation and crimson actions implement the owner's later visual direction. Keep the license and attribution notices intact.
 
 ## Measures
 

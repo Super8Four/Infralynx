@@ -21,8 +21,8 @@ export function render(): string {
     <link rel="stylesheet" href="/static/device-repos.css">
     <link rel="stylesheet" href="/static/tag-picker.css">
     <link rel="stylesheet" href="/static/branch-history.css">
-    <link rel="icon" type="image/svg+xml" href="/static/lynx.svg">
-    <link rel="apple-touch-icon" href="/static/lynx.svg">
+    <link rel="icon" type="image/svg+xml" href="/static/lynx.svg?v=${version}">
+    <link rel="apple-touch-icon" href="/static/lynx.svg?v=${version}">
     <script type="module" src="/static/app.js"></script>
   </head>
   <body>
@@ -39,7 +39,7 @@ export function render(): string {
           <div class="sky"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="signin-rail">
-          <header class="lynx-brand"><img src="/static/lynx.svg" alt="" height="76" width="76"><img class="lynx-signature" src="/static/wordmark.svg" alt="Infralynx"></header>
+          <header class="lynx-brand"><img src="/static/infralynx-dark.svg" width="348" height="260" alt="Infralynx"></header>
           <section class="signin-fields">
             <h1 id="signin-heading">Welcome back<span aria-hidden="true">.</span></h1>
             <p class="signin-intro">Sign in to your Infralynx workspace.</p>

@@ -50,32 +50,10 @@ html[data-bs-theme="dark"] #app .page-center {
     radial-gradient(ellipse at 50% 32%, #23405899, transparent 61%),
     linear-gradient(160deg, #142331, #111922 78%);
 }
-#app .page-center .lynx-brand,
-#app aside .lynx-brand {
-  color: #f6fafc;
-}
 #app .page-center .card {
   border-radius: 14px;
   border: 1px solid #ffffff20;
   box-shadow: 0 18px 55px #08121e40;
-}
-#app .lynx-brand {
-  gap: 0.05em;
-}
-#app .lynx-brand img.lynx-signature {
-  width: 5.15em;
-  height: auto;
-  margin-inline-start: -0.16em;
-}
-#app .page-center .lynx-brand {
-  font-size: clamp(2.5rem, 11vw, 3.2rem);
-}
-#app .navbar-vertical .lynx-brand {
-  font-size: clamp(1.2rem, 4.9vw, 1.7rem);
-}
-#app .navbar-vertical .lynx-brand img:first-child {
-  width: 2.08em;
-  height: 2.08em;
 }
 #app .lynx-nav-icon {
   display: block;

@@ -2,6 +2,14 @@
 
 **PARTIALLY CONVERTED**
 
+## v0.1.0-alpha.9 | 2026-12-17
+
+The updated artwork passed 278 tests on Windows and 278 on ARM64 Linux. The K3s rollout completed with one ready application pod and all 14 live checks passing. Readiness returned HTTP 200. The six served SVGs matched the repository files after line ending normalization.
+
+All [54 browser checks](docs/evidence/alpha-9-arm64/summary.txt) passed. The verifier checked that each page selected one logo with a visible size and its original aspect ratio. Inspect the [desktop login](docs/evidence/alpha-9-arm64/desktop-dark-login-target.png), [desktop navigation](docs/evidence/alpha-9-arm64/desktop-dark-home-target.png), [phone login](docs/evidence/alpha-9-arm64/mobile-dark-login-target.png) and [phone navigation](docs/evidence/alpha-9-arm64/mobile-dark-home-target.png). An additional Edge check at 320, 768 and 1366 px found no horizontal overflow on sign-in. At 320 × 568 the sign-in button fits and the footer is below the fold.
+
+No data model or API changes were made. The last paired REST comparison is recorded under alpha.8.
+
 ## v0.1.0-alpha.8 | 2026-12-16
 
 All 277 offline tests passed on Windows and on ARM64 Linux. K3s reported a successful rollout, 14 successful service tests, HTTP 200 readiness, and one ready application pod with no restarts at verification. The browser verifier passed [54 desktop and mobile checks](docs/evidence/alpha-8-arm64/summary.txt). The [sign-in screen](docs/evidence/alpha-8-arm64/desktop-dark-login-target.png), [site map](docs/evidence/alpha-8-arm64/desktop-dark-site-map-target.png), [branch graph](docs/evidence/alpha-8-arm64/desktop-dark-branches-target.png) and [library preview](docs/evidence/alpha-8-arm64/desktop-dark-device-library-preview-target.png) are included for review.

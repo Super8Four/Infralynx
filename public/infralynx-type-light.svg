@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 342 138" width="342" height="138" role="img">
+  <title>Infralynx — IPAM • DCIM • CONNECTED</title>
+  <g fill="#28333d" fill-rule="evenodd">
+    <circle cx="8" cy="32" r="5"/>
+    <path d="M4 45H12V90H4ZM20 90V45H27.5V51Q32 44 42 44C55 44 61 51 61 64V90H53V65Q53 51 41 51T28 66V90Z"/>
+    <path d="M72 90V52H64V45H72V41Q72 25 88 25Q92 25 96 26V33Q92 32 89 32Q80 32 80 41V45H96V52H80V90Z"/>
+    <path d="M101 90V45H108.5V52Q113 43 126 44V52Q109 51 109 68V90Z"/>
+    <path d="M130 48Q137 44 149 44Q168 44 168 62V90H160.5V85Q155 91 144 91C133 91 127 86 127 77C127 67 135 63 146 63H160V62Q160 51 148 51Q139 51 130 55ZM160 69H146Q135 69 135 77Q135 85 146 85Q159 85 160 75Z"/>
+    <path d="M192 40 182 1 221 33 216 38 191 15 196 40ZM268 33 307 1 297 40H293L298 15 273 38Z"/>
+  </g>
+  <g fill="#bb193d">
+    <path d="M177 25H185V76Q185 84 193 84H197V91H191Q177 91 177 77Z"/>
+    <path d="M194 45H203L218 80 233 45H241L213 109H205L214 89Z"/>
+    <path d="M245 90V45H252.5V51Q257 44 267 44C280 44 286 51 286 64V90H278V65Q278 51 266 51T253 66V90Z"/>
+    <path d="M291 45H301L314 62 327 45H337L319 67 338 90H328L314 72 300 90H290L309 67Z"/>
+  </g>
+  <g transform="translate(33 122) scale(1.1)" fill="none" stroke="#234058" stroke-width="1.45" stroke-linejoin="miter" stroke-miterlimit="4" stroke-linecap="square"><path transform="translate(0)" d="M1 0V10"/><path transform="translate(6.496)" d="M.6 10V0H4.5C9 0 9 6 4.5 6H.6"/><path transform="translate(18.992)" d="M0 10 4 0 8 10M1.6 6.3H6.4"/><path transform="translate(31.488)" d="M0 10V0L4.9 6.5 9.8 0V10"/><circle cx="56.479" cy="5" r="2" stroke="none" fill="#234058"/><path transform="translate(71.471)" d="M.6 0H3.5C9.4 0 9.4 10 3.5 10H.6Z"/><path transform="translate(83.967)" d="M8 1.6Q6.7 0 4.3 0C-1.1 0-1.1 10 4.3 10Q6.6 10 8 8.5"/><path transform="translate(96.463)" d="M1 0V10"/><path transform="translate(102.959)" d="M0 10V0L4.9 6.5 9.8 0V10"/><circle cx="127.95" cy="5" r="2" stroke="none" fill="#234058"/><path transform="translate(142.942)" d="M8 1.6Q6.7 0 4.3 0C-1.1 0-1.1 10 4.3 10Q6.6 10 8 8.5"/><path transform="translate(155.438)" d="M4 0C-1.5 0-1.5 10 4 10S9.5 0 4 0Z"/><path transform="translate(167.934)" d="M0 10V0L8 10V0"/><path transform="translate(180.43)" d="M0 10V0L8 10V0"/><path transform="translate(192.926)" d="M7.5 0H.7V10H7.5M.7 5H6.2"/><path transform="translate(205.421)" d="M8 1.6Q6.7 0 4.3 0C-1.1 0-1.1 10 4.3 10Q6.6 10 8 8.5"/><path transform="translate(217.917)" d="M0 0H8M4 0V10"/><path transform="translate(230.413)" d="M7.5 0H.7V10H7.5M.7 5H6.2"/><path transform="translate(242.909)" d="M.6 0H3.5C9.4 0 9.4 10 3.5 10H.6Z"/></g>
+</svg>

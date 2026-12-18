@@ -343,8 +343,24 @@ try {
                 .map((e) => e.tagName + "." + e.className)
             : [],
           logos:
-            logos.length === 2 &&
-            logos.every((i) => i.complete && i.naturalWidth > 0),
+            logos.length === 1 &&
+            logos.every((i) => {
+              const expected = signin
+                ? "/static/infralynx-dark.svg"
+                : innerWidth < 992
+                  ? "/static/wordmark.svg"
+                  : "/static/infralynx-type-dark.svg";
+              const { width, height } = i.getBoundingClientRect();
+              return (
+                i.complete &&
+                i.naturalWidth > 0 &&
+                width > 0 &&
+                height > 0 &&
+                new URL(i.currentSrc).pathname === expected &&
+                Math.abs(height - (width * i.naturalHeight) / i.naturalWidth) <
+                  1
+              );
+            }),
           brand:
             document.title.includes("Infralynx") &&
             !/netbox|\bcommunity\b/i.test(brandingText),

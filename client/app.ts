@@ -254,7 +254,13 @@ function layout(catalog: Resource[], user: User, current?: Resource) {
           <span class="navbar-toggler-icon"></span>
         </button>
         <h1 class="navbar-brand pb-0">
-          <a class="lynx-brand" href="/"><img src="/static/lynx.svg" alt="" width="48" height="48"><img class="lynx-signature" src="/static/wordmark.svg" alt=""><span class="visually-hidden">Infralynx</span></a>
+          <a class="lynx-brand" href="/">
+            <picture>
+              <source media="(max-width: 991.98px)" srcset="/static/wordmark.svg?v=${version}" width="342" height="112">
+              <img src="/static/infralynx-type-dark.svg" width="342" height="138" alt="">
+            </picture>
+            <span class="visually-hidden">Infralynx</span>
+          </a>
         </h1>
         <div class="navbar-nav flex-row align-items-center d-lg-none">${controls}</div>
         <nav class="collapse navbar-collapse" id="sidebar-menu" aria-label="Navigation">

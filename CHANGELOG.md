@@ -1,5 +1,10 @@
 # Changes
 
+## [0.1.0-alpha.9](releases/v0.1.0-alpha.9.md) - 2026-12-17
+
+- Applied the new profile logo on sign-in and the lowercase wordmark in navigation. Both full designs share **IPAM • DCIM • CONNECTED**.
+- Added [reusable SVGs](docs/BRAND.md) for dark and light backgrounds, a compact mobile logo and a versioned tab icon. Browser checks verify which image loads and its proportions.
+
 ## [0.1.0-alpha.8](releases/v0.1.0-alpha.8.md) - 2026-12-16
 
 - Added the original animated sign-in, N8E3T4 attribution, vertical branch history, mapped sites and sample virtualization inventory.
